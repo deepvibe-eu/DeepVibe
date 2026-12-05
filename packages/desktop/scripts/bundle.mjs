@@ -755,6 +755,8 @@ async function main() {
       sourcePath = resolve(desktopRoot, "..", "ui", "src", "assets", "Claude-mark.png");
     } else if (desktopProductFlavor === "mini") {
       sourcePath = resolve(desktopRoot, "..", "ui", "src", "assets", "MiniMax-splash.png");
+    } else if (desktopProductFlavor === "twin") {
+      sourcePath = resolve(desktopRoot, "..", "ui", "src", "assets", "brand", "twin-logo.png");
     } else {
       sourcePath = resolve(
         desktopRoot,

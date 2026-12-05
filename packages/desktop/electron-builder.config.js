@@ -81,11 +81,12 @@ const desktopProductFlavor = resolveDesktopProductFlavor({
   ...process.env,
   ZCODE_ENV: builtinProviderConfig.environment,
 });
-// KimiVibe, LamaVibe, KlausVibe und MiniVibe nutzen eigene Icon-Dateien; DeepVibe/preview die bisherigen.
+// KimiVibe, LamaVibe, KlausVibe, MiniVibe und TwinVibe nutzen eigene Icon-Dateien; DeepVibe/preview die bisherigen.
 const isKimiFlavor = desktopProductFlavor === "kimi";
 const isLamaFlavor = desktopProductFlavor === "lama";
 const isKlausFlavor = desktopProductFlavor === "klaus";
 const isMiniFlavor = desktopProductFlavor === "mini";
+const isTwinFlavor = desktopProductFlavor === "twin";
 const flavorIcons = isKimiFlavor
   ? {
       app: "build/icon_kimi.png",
@@ -134,17 +135,29 @@ const flavorIcons = isKimiFlavor
             macInstaller: "build/icon_mini_installer.icns",
             winInstaller: "build/icon_mini_installer.ico",
           }
-        : {
-          app: "build/icon.png",
-          windows: "build/icon_windows.png",
-          linuxDir: "build/icons",
-          linux512: "build/icons/512x512.png",
-          winTray: "build/icon.ico",
-          win: "build/icon.ico",
-          mac: "build/icon.icns",
-          macInstaller: "build/icon_installer.icns",
-          winInstaller: "build/icon_installer.ico",
-        };
+        : isTwinFlavor
+          ? {
+              app: "build/icon_twin.png",
+              windows: "build/icon_twin-windows.png",
+              linuxDir: "build/twin-icons",
+              linux512: "build/twin-icons/512x512.png",
+              winTray: "build/icon_twin.ico",
+              win: "build/icon_twin.ico",
+              mac: "build/icon_twin.icns",
+              macInstaller: "build/icon_twin_installer.icns",
+              winInstaller: "build/icon_twin_installer.ico",
+            }
+          : {
+              app: "build/icon.png",
+              windows: "build/icon_windows.png",
+              linuxDir: "build/icons",
+              linux512: "build/icons/512x512.png",
+              winTray: "build/icon.ico",
+              win: "build/icon.ico",
+              mac: "build/icon.icns",
+              macInstaller: "build/icon_installer.icns",
+              winInstaller: "build/icon_installer.ico",
+            };
 const nativeSearchReleasePlan = resolveNativeSearchReleasePlan({
   platform: targetPlatform.os,
   arch: targetPlatform.arch,

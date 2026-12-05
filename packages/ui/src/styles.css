@@ -2102,3 +2102,12 @@ html[data-vibe-flavor="mini"].theme-zai-light {
 html[data-vibe-flavor="mini"].theme-zai-dark {
   --color-brand: #00d4d4;
 }
+
+/* TwinVibe: Gemini blue-violet brand color */
+html[data-vibe-flavor="twin"].theme-zai-light {
+  --color-brand: #4285f4;
+}
+
+html[data-vibe-flavor="twin"].theme-zai-dark {
+  --color-brand: #9fb8ff;
+}

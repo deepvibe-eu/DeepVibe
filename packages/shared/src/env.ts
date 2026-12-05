@@ -2,7 +2,15 @@ import type { ZCodeRuntimeEnv } from "./runtimeEnv.js";
 
 export type ZCodeEnv = "test" | "production";
 /** 安装包身份：决定应用名、app id、Electron 数据目录与更新策略；与后端环境 `ZCodeEnv` 是两个轴。 */
-export type ZCodeProductFlavor = "production" | "preview" | "deepseek" | "kimi" | "lama" | "klaus" | "mini";
+export type ZCodeProductFlavor =
+  | "production"
+  | "preview"
+  | "deepseek"
+  | "kimi"
+  | "lama"
+  | "klaus"
+  | "mini"
+  | "twin";
 export type ArmsRumEnv = "local" | "prod";
 
 // 非构建环境（如 e2e 测试的 mocha）下 define 不存在，用 typeof 检查 + fallback 避免 ReferenceError
@@ -34,7 +42,8 @@ export function normalizeZCodeProductFlavor(
     normalized === "kimi" ||
     normalized === "lama" ||
     normalized === "klaus" ||
-    normalized === "mini"
+    normalized === "mini" ||
+    normalized === "twin"
   ) {
     return normalized;
   }
@@ -47,7 +56,13 @@ export const ZCODE_PRODUCT_FLAVOR = normalizeZCodeProductFlavor(
 );
 
 /** Anbieter-Bindung einer Vibe-App (Fëa): jede App ist fest auf genau einen Anbieter gelegt. */
-export type VibeFixedProviderTemplateId = "deepseek" | "moonshot-kimi" | "ollama" | "anthropic" | "minimax";
+export type VibeFixedProviderTemplateId =
+  | "deepseek"
+  | "moonshot-kimi"
+  | "ollama"
+  | "anthropic"
+  | "minimax"
+  | "gemini";
 
 /**
  * Kein Multihoster: jede Vibe-App bindet genau eine Fëa. DeepVibe (production) und die
@@ -65,10 +80,19 @@ const FIXED_PROVIDER_TEMPLATE_ID_BY_FLAVOR: Record<
   lama: "ollama",
   klaus: "anthropic",
   mini: "minimax",
+  twin: "gemini",
 };
 
 export const VIBE_FIXED_PROVIDER_TEMPLATE_ID =
   FIXED_PROVIDER_TEMPLATE_ID_BY_FLAVOR[ZCODE_PRODUCT_FLAVOR];
+
+/**
+ * Vibe-Flavors mit einem eigenen Provider-Template (TwinVibe/Gemini) dürfen die
+ * ZCode-CDN-Konfiguration nicht übernehmen: Der CDN kennt dieses Template nicht und
+ * würde den fest gebundenen Anbieter entfernen. Dann bleibt die gebündelte Config
+ * die Wahrheit; neue Modelle trägt der Nutzer in den Einstellungen nach.
+ */
+export const VIBE_DISABLE_BUILTIN_REMOTE = ZCODE_PRODUCT_FLAVOR === "twin";
 
 /** DeepSeek-Filter (heute für alle Flavors, siehe Bindung oben). */
 export const IS_DEEPSEEK_STANDALONE = VIBE_FIXED_PROVIDER_TEMPLATE_ID === "deepseek";
@@ -94,6 +118,7 @@ const VIBE_PERSONA_BY_FLAVOR: Record<ZCodeProductFlavor, VibePersona> = {
   lama: { name: "Lama", productName: "LamaVibe", providerLabel: "Ollama" },
   klaus: { name: "Klaus", productName: "KlausVibe", providerLabel: "Claude" },
   mini: { name: "Mini", productName: "MiniVibe", providerLabel: "MiniMax" },
+  twin: { name: "Twin", productName: "TwinVibe", providerLabel: "Gemini" },
 };
 
 export const VIBE_PERSONA = VIBE_PERSONA_BY_FLAVOR[ZCODE_PRODUCT_FLAVOR];
@@ -112,6 +137,7 @@ const VIBE_DATA_DIR_NAME_BY_FLAVOR: Record<ZCodeProductFlavor, string> = {
   lama: ".lamavibe",
   klaus: ".klausvibe",
   mini: ".minivibe",
+  twin: ".twinvibe",
 };
 
 /** Früherer gemeinsamer Datenordner; nur DeepVibe migriert ihn einmalig (siehe Migration). */
@@ -148,6 +174,7 @@ const VIBE_UPDATE_FEED_URL_BY_FLAVOR: Record<ZCodeProductFlavor, string | null> 
   lama: "https://github.com/deepvibe-eu/LamaVibe/releases/latest/download",
   klaus: "https://github.com/deepvibe-eu/KlausVibe/releases/latest/download",
   mini: "https://github.com/deepvibe-eu/MiniVibe/releases/latest/download",
+  twin: "https://github.com/deepvibe-eu/TwinVibe/releases/latest/download",
 };
 
 export const VIBE_UPDATE_FEED_URL = VIBE_UPDATE_FEED_URL_BY_FLAVOR[ZCODE_PRODUCT_FLAVOR];

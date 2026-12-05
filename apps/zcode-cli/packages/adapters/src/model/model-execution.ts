@@ -21,6 +21,7 @@ import {
 import { isApiKeyAccess, type RegistryProviderConfig } from "@zcode/provider";
 import { withOpenRouterAttributionHeaders } from "@zcode/shared";
 import { createAnthropicCompatFetch } from "./anthropic-stream-compat.js";
+import { createGeminiRequestCompatFetch, isGeminiEndpoint } from "./gemini-request-compat.js";
 import { createOpenAIResponsesJsonCompatFetch } from "./openai-responses-json-compat.js";
 import { createModelOptionMapFetch, type RawRequestBodyCapture } from "./model-option-map-fetch.js";
 import { createNetworkProxyFetch } from "../network/proxy-fetch.js";
@@ -332,15 +333,20 @@ export class AiSdkModelExecution {
       providerId,
       providerKind: providerConfig.kind,
     });
+    // Der Gemini-Filter muss NACH den Model-Option-Maps laufen: Diese fügen
+    // thinking/enable_thinking/reasoning hinzu, die Google nicht akzeptiert.
+    const geminiEndpoint =
+      providerConfig.kind === "openai-compatible" && isGeminiEndpoint(providerConfig.baseURL);
+    const providerFetch = geminiEndpoint ? createGeminiRequestCompatFetch(fetch) : fetch;
     const optionFetch =
       optionMaps && optionValues
         ? createModelOptionMapFetch({
             capture: rawRequestBodyCapture,
-            fetch,
+            fetch: providerFetch,
             maps: optionMaps,
             values: optionValues,
           })
-        : fetch;
+        : providerFetch;
 
     switch (providerConfig.kind) {
       case "openai": {
@@ -370,8 +376,8 @@ export class AiSdkModelExecution {
           apiKey,
           fetch: optionFetch,
           headers,
-          // OpenAI Compatible 流式 usage 需要显式请求，Usage 是执行结果的一部分。
-          includeUsage: true,
+          // Google lehnt stream_options ab; dort auf Usage-Streaming verzichten.
+          includeUsage: !geminiEndpoint,
           // 缺少这一装配时 SDK 默认 false，会把已声明支持的 Schema 静默降为 JSON object。
           // 使用 binding 冻结的模型事实，不按供应商或实时 Registry 另查一套能力。
           supportsStructuredOutputs: supportsJsonSchemaOutput,

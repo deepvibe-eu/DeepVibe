@@ -319,6 +319,33 @@
           }
         },
         {
+          "templateId": "gemini",
+          "templateNameMap": {
+            "zh-CN": "Gemini（Google）",
+            "en-US": "Gemini (Google)"
+          },
+          "config": {
+            "access": {
+              "type": "api-key",
+              "apiKeyManagementUrl": "https://aistudio.google.com/apikey"
+            },
+            "api": {
+              "type": "openai-chat-completions",
+              "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai"
+            },
+            "builtinModelIds": [
+              "gemini-3.8-flash",
+              "gemini-4-hydrogen",
+              "gemini-3.5-flash-lite",
+              "gemma-4-31b-it"
+            ],
+            "logo": {
+              "type": "builtin",
+              "key": "gemini"
+            }
+          }
+        },
+        {
           "templateId": "qwen-alibaba-model-studio-cn",
           "templateNameMap": {
             "zh-CN": "阿里云百炼（中国）",
@@ -3616,6 +3643,29 @@
       ],
       "providerSiteRules": [
         {
+          "modelMatch": ".*",
+          "apiTypeMatch": "openai-chat-completions",
+          "baseUrlMatch": "https://generativelanguage\\.googleapis\\.com/v1beta/openai/?",
+          "config": {
+            "properties": {
+              "contextWindow": 1048576,
+              "inputFormat": {
+                "supportsText": true,
+                "supportsImage": true,
+                "supportsVideo": false,
+                "supportsAudio": false,
+                "supportsPdf": true
+              },
+              "supportsJsonSchemaOutput": false
+            },
+            "optionSpecs": {
+              "maxOutputTokens": {
+                "max": 65536
+              }
+            }
+          }
+        },
+        {
           "modelMatch": "glm-5\\.3-flash",
           "apiTypeMatch": "openai-chat-completions",
           "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
@@ -4731,6 +4781,34 @@
         }
       ],
       "templateModelRules": [
+        {
+          "templateId": "gemini",
+          "modelId": "gemini-3.8-flash",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "gemini",
+          "modelId": "gemini-4-hydrogen",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "gemini",
+          "modelId": "gemini-3.5-flash-lite",
+          "config": {
+            "enabled": true
+          }
+        },
+        {
+          "templateId": "gemini",
+          "modelId": "gemma-4-31b-it",
+          "config": {
+            "enabled": true
+          }
+        },
         {
           "templateId": "opencode-go-chat",
           "modelId": "glm-5.3-flash",

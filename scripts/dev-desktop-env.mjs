@@ -13,9 +13,10 @@ const kimiIdentity = process.argv.slice(3).includes("--kimi");
 const lamaIdentity = process.argv.slice(3).includes("--lama");
 const klausIdentity = process.argv.slice(3).includes("--klaus");
 const miniIdentity = process.argv.slice(3).includes("--mini");
+const twinIdentity = process.argv.slice(3).includes("--twin");
 if (requestedEnv !== "test" && requestedEnv !== "production") {
   console.error(
-    "Usage: node scripts/dev-desktop-env.mjs <test|production> [--agent-bytecode] [--deepseek] [--kimi] [--lama] [--klaus] [--mini]",
+    "Usage: node scripts/dev-desktop-env.mjs <test|production> [--agent-bytecode] [--deepseek] [--kimi] [--lama] [--klaus] [--mini] [--twin]",
   );
   process.exit(1);
 }
@@ -39,6 +40,7 @@ function run(command, args) {
           ZCODE_LAMA_IDENTITY: lamaIdentity ? "1" : "0",
           ZCODE_KLAUS_IDENTITY: klausIdentity ? "1" : "0",
           ZCODE_MINI_IDENTITY: miniIdentity ? "1" : "0",
+          ZCODE_TWIN_IDENTITY: twinIdentity ? "1" : "0",
           ZCODE_DESKTOP_AGENT_BYTECODE: agentBytecode ? "1" : "0",
         },
         process.execPath,
@@ -76,7 +78,9 @@ function syncFlavorStartupLogo() {
         ? resolve(repoRoot, "packages/ui/src/assets/Claude-mark.png")
         : miniIdentity
           ? resolve(repoRoot, "packages/ui/src/assets/MiniMax-splash.png")
-          : resolve(brandDir, "deepseek-whale-white.png");
+          : twinIdentity
+            ? resolve(brandDir, "twin-logo.png")
+            : resolve(brandDir, "deepseek-whale-white.png");
   const targetDir = resolve(repoRoot, "packages/desktop/src/renderer/public");
   mkdirSync(targetDir, { recursive: true });
   copyFileSync(source, resolve(targetDir, "startup-logo.png"));

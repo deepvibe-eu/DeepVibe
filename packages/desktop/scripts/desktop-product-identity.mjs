@@ -41,6 +41,14 @@ export const ZCODE_KLAUS_IDENTITY_ENV = "ZCODE_KLAUS_IDENTITY";
  */
 export const ZCODE_MINI_IDENTITY_ENV = "ZCODE_MINI_IDENTITY";
 
+/**
+ * Build-Zeit-Schalter für die Twin-Standalone-Identität: eigenes App-ID/Produktname,
+ * in dem nur Gemini als Anbieter sichtbar ist.
+ * Die Reihenfolge der Identitäten ist:
+ * preview > kimi > klaus > mini > lama > twin > deepseek > production.
+ */
+export const ZCODE_TWIN_IDENTITY_ENV = "ZCODE_TWIN_IDENTITY";
+
 const PRODUCTION_IDENTITY = Object.freeze({
   flavor: "production",
   appId: "eu.deepvibe.ide",
@@ -104,6 +112,15 @@ const MINI_IDENTITY = Object.freeze({
   cuaHelperInstallVariant: "mini",
 });
 
+const TWIN_IDENTITY = Object.freeze({
+  flavor: "twin",
+  appId: "eu.twinvibe.ide",
+  productName: "TwinVibe",
+  linuxExecutableName: "twinvibe",
+  linuxPackageName: "twinvibe",
+  cuaHelperInstallVariant: "twin",
+});
+
 export const desktopProductIdentities = Object.freeze({
   production: PRODUCTION_IDENTITY,
   preview: PREVIEW_IDENTITY,
@@ -112,6 +129,7 @@ export const desktopProductIdentities = Object.freeze({
   lama: LAMA_IDENTITY,
   klaus: KLAUS_IDENTITY,
   mini: MINI_IDENTITY,
+  twin: TWIN_IDENTITY,
 });
 
 function normalizeDesktopZCodeEnv(env) {
@@ -193,6 +211,19 @@ export function isKlausIdentityRequested(env = process.env) {
 }
 
 /** 与 Preview/DeepSeek/Kimi/Lama/Klaus 相同的严格开关语义：只有 `1` 开启，空/`0` 关闭，其余构建期报错。 */
+export function isTwinIdentityRequested(env = process.env) {
+  const value = env[ZCODE_TWIN_IDENTITY_ENV]?.trim() ?? "";
+  if (value === "1") {
+    return true;
+  }
+  if (value === "" || value === "0") {
+    return false;
+  }
+  throw new Error(
+    `${ZCODE_TWIN_IDENTITY_ENV} muss "1", "0" oder leer sein, war: ${JSON.stringify(value)}`,
+  );
+}
+
 export function isMiniIdentityRequested(env = process.env) {
   const value = env[ZCODE_MINI_IDENTITY_ENV]?.trim() ?? "";
   if (value === "1") {
@@ -236,6 +267,9 @@ export function resolveDesktopProductFlavor(env = process.env) {
   }
   if (isLamaIdentityRequested(env)) {
     return "lama";
+  }
+  if (isTwinIdentityRequested(env)) {
+    return "twin";
   }
   if (isDeepSeekIdentityRequested(env)) {
     return "deepseek";
@@ -291,7 +325,9 @@ export function resolveWindowsAppUserModelIdForFlavor(flavor, runtime = { isPack
               ? "klaus"
               : flavor === "mini"
                 ? "mini"
-                : "production";
+                : flavor === "twin"
+                  ? "twin"
+                  : "production";
   return desktopProductIdentities[flavorKey].appId;
 }
 

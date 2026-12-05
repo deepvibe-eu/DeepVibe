@@ -7,6 +7,8 @@ import ollamaUrl from "../Ollama.png";
 import claudeUrl from "../Claude.png";
 import claudeMarkUrl from "../Claude-mark.png";
 import miniMaxUrl from "../MiniMax.png";
+import twinLogoUrl from "./twin-logo.png";
+import twinButtonUrl from "./twin-button.png";
 import miniMaxSplashUrl from "../MiniMax-splash.png";
 import { ZCODE_PRODUCT_FLAVOR } from "@zcode/shared";
 
@@ -20,6 +22,8 @@ export const APP_LOGO_URL = (() => {
       return claudeMarkUrl;
     case "mini":
       return miniMaxUrl;
+    case "twin":
+      return twinButtonUrl;
     case "production":
     case "preview":
     case "deepseek":
@@ -38,6 +42,8 @@ export const ABOUT_MARK_URL = (() => {
       return claudeUrl;
     case "mini":
       return miniMaxUrl;
+    case "twin":
+      return twinLogoUrl;
     case "production":
     case "preview":
     case "deepseek":
@@ -56,6 +62,8 @@ export const STARTUP_MARK_URL = (() => {
       return claudeMarkUrl;
     case "mini":
       return miniMaxSplashUrl;
+    case "twin":
+      return twinLogoUrl;
     case "production":
     case "preview":
     case "deepseek":
@@ -74,7 +82,9 @@ export const EMPTY_STATE_MARK_LIGHT_URL =
         ? claudeUrl
         : ZCODE_PRODUCT_FLAVOR === "mini"
           ? miniMaxSplashUrl
-          : deepseekWhaleBlackUrl;
+          : ZCODE_PRODUCT_FLAVOR === "twin"
+            ? twinLogoUrl
+            : deepseekWhaleBlackUrl;
 export const EMPTY_STATE_MARK_DARK_URL =
   ZCODE_PRODUCT_FLAVOR === "kimi"
     ? moonshotWhiteUrl
@@ -84,4 +94,6 @@ export const EMPTY_STATE_MARK_DARK_URL =
         ? claudeUrl
         : ZCODE_PRODUCT_FLAVOR === "mini"
           ? miniMaxSplashUrl
-          : deepseekWhaleWhiteUrl;
+          : ZCODE_PRODUCT_FLAVOR === "twin"
+            ? twinLogoUrl
+            : deepseekWhaleWhiteUrl;

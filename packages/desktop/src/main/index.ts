@@ -308,6 +308,7 @@ const isKimiFlavor = ZCODE_PRODUCT_FLAVOR === "kimi";
 const isLamaFlavor = ZCODE_PRODUCT_FLAVOR === "lama";
 const isKlausFlavor = ZCODE_PRODUCT_FLAVOR === "klaus";
 const isMiniFlavor = ZCODE_PRODUCT_FLAVOR === "mini";
+const isTwinFlavor = ZCODE_PRODUCT_FLAVOR === "twin";
 const flavorIconSuffix = isKimiFlavor
   ? "kimi"
   : isLamaFlavor
@@ -316,7 +317,9 @@ const flavorIconSuffix = isKimiFlavor
       ? "klaus"
       : isMiniFlavor
         ? "mini"
-        : "";
+        : isTwinFlavor
+          ? "twin"
+          : "";
 const iconPath =
   process.platform === "win32"
     ? app.isPackaged

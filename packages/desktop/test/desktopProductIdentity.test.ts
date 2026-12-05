@@ -52,6 +52,24 @@ test("MiniVibe wird über ZCODE_MINI_IDENTITY=1 gewählt", () => {
   assert.equal(identity.linuxExecutableName, "minivibe");
 });
 
+test("TwinVibe wird über ZCODE_TWIN_IDENTITY=1 gewählt", () => {
+  const env = { ZCODE_ENV: "production", ZCODE_TWIN_IDENTITY: "1" };
+  assert.equal(resolveDesktopProductFlavor(env), "twin");
+  const identity = resolveDesktopProductIdentity(env);
+  assert.equal(identity.appId, "eu.twinvibe.ide");
+  assert.equal(identity.productName, "TwinVibe");
+  assert.equal(identity.linuxExecutableName, "twinvibe");
+});
+
+test("Mini hat Vorrang vor Twin", () => {
+  const env = {
+    ZCODE_ENV: "production",
+    ZCODE_MINI_IDENTITY: "1",
+    ZCODE_TWIN_IDENTITY: "1",
+  };
+  assert.equal(resolveDesktopProductFlavor(env), "mini");
+});
+
 test("Kimi hat Vorrang vor Lama", () => {
   const env = {
     ZCODE_ENV: "production",
@@ -93,6 +111,7 @@ test("resolveLinuxExecutableNameForFlavor nutzt den Flavor, nicht process.env", 
   assert.equal(resolveLinuxExecutableNameForFlavor("lama"), "lamavibe");
   assert.equal(resolveLinuxExecutableNameForFlavor("klaus"), "klausvibe");
   assert.equal(resolveLinuxExecutableNameForFlavor("mini"), "minivibe");
+  assert.equal(resolveLinuxExecutableNameForFlavor("twin"), "twinvibe");
   assert.equal(resolveLinuxExecutableNameForFlavor("deepseek"), "deepvibe-deepseek");
   assert.equal(resolveLinuxExecutableNameForFlavor("preview"), "deepvibe-preview");
   assert.equal(resolveLinuxExecutableNameForFlavor("production"), "deepvibe");

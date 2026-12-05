@@ -8,6 +8,7 @@ import alibabaModelStudioLogo from "@/assets/provider-icons/model-provider-aliba
 import anthropicLogo from "@/assets/provider-icons/model-provider-anthropic.png";
 import bigModelLogo from "@/assets/provider-icons/logo-bigmodel.svg";
 import deepSeekLogo from "@/assets/brand/deepvibe-logo.png";
+import geminiLogo from "@/assets/provider-icons/model-provider-gemini.svg";
 import miniMaxLogo from "@/assets/provider-icons/model-provider-minimax.png";
 import moonshotKimiLogo from "@/assets/provider-icons/model-provider-moonshot-kimi.png";
 import ollamaLogo from "@/assets/provider-icons/model-provider-ollama.png";
@@ -38,6 +39,7 @@ const BUILTIN_PROVIDER_LOGO_ASSETS: Readonly<Record<string, BuiltinProviderLogoA
   ollama: { light: ollamaLogo },
   minimax: { light: miniMaxLogo },
   deepseek: { light: deepSeekLogo },
+  gemini: { light: geminiLogo },
   "alibaba-model-studio": { light: alibabaModelStudioLogo },
   "xiaomi-mimo": { light: xiaomiMimoLogo },
   openai: { light: openAiLogo },

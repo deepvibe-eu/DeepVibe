@@ -40,3 +40,17 @@ test("the bundled provider config still parses completely", () => {
   assert.equal(parsed.providers.keys().length, rules.providerRules.length);
   assert.equal(parsed.providerTemplates.keys().length, rules.templateRules.length);
 });
+
+test("Gemini is a first-class OpenAI-compatible template", () => {
+  const rules = bundled.config.providerConfigRules.templateRules;
+  const gemini = rules.find((rule) => rule.templateId === "gemini") as
+    | { config: { api: { type: string; baseUrl: string }; builtinModelIds: string[] } }
+    | undefined;
+  assert.ok(gemini);
+  assert.equal(gemini.config.api.type, "openai-chat-completions");
+  assert.equal(
+    gemini.config.api.baseUrl,
+    "https://generativelanguage.googleapis.com/v1beta/openai",
+  );
+  assert.ok(gemini.config.builtinModelIds.includes("gemini-3.8-flash"));
+});

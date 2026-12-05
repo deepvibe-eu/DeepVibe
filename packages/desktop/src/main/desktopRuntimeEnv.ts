@@ -61,6 +61,9 @@ const isKlausPackagedRuntime = !isLocalDevelopmentRuntime && ZCODE_PRODUCT_FLAVO
 // MiniVibe braucht wie Preview/DeepSeek/Kimi/Lama/Klaus einen eigenen App-Namen/UserData-Pfad,
 // damit es neben DeepVibe installiert werden kann.
 const isMiniPackagedRuntime = !isLocalDevelopmentRuntime && ZCODE_PRODUCT_FLAVOR === "mini";
+// TwinVibe braucht wie die anderen Flavors einen eigenen App-Namen/UserData-Pfad,
+// damit es neben DeepVibe installiert werden kann.
+const isTwinPackagedRuntime = !isLocalDevelopmentRuntime && ZCODE_PRODUCT_FLAVOR === "twin";
 
 function readRuntimeEnvOverride(name: string): string | undefined {
   return process.env[name]?.trim() || undefined;
@@ -90,7 +93,9 @@ export const runtimeApplicationName =
               ? "KlausVibe"
               : isMiniPackagedRuntime
                 ? "MiniVibe"
-                : "DeepVibe");
+                : isTwinPackagedRuntime
+                  ? "TwinVibe"
+                  : "DeepVibe");
 // Electron 的 app.getPath("home") 不一定跟随测试进程里的 HOME 覆盖。
 // e2e 默认工作区依赖 home 路径，因此提供显式覆盖，避免测试写到开发者真实 ~/ZCodeProject。
 export const runtimeHomePath = readRuntimeEnvOverride("ZCODE_DESKTOP_HOME_DIR");
