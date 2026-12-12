@@ -1586,7 +1586,7 @@ const deDE: Record<string, string> = {
   "titleBar.menu.view.actualSize": "Originalgröße",
   "titleBar.menu.view.zoomIn": "Vergrößern",
   "titleBar.menu.view.zoomOut": "Verkleinern",
-  "titleBar.menu.help.about": "Über DeepVibe",
+  "titleBar.menu.help.about": "Über Deine Vibe",
   "titleBar.menu.help.checkForUpdates": "Nach Updates suchen",
   "titleBar.menu.help.feedback": "Feedback",
   "sidebar.menu.community": "Community",

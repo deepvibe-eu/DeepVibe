@@ -1562,7 +1562,7 @@ const ruRU: Record<string, string> = {
   "titleBar.menu.view.actualSize": "Реальный размер",
   "titleBar.menu.view.zoomIn": "Увеличить масштаб",
   "titleBar.menu.view.zoomOut": "Уменьшить масштаб",
-  "titleBar.menu.help.about": "О DeepVibe",
+  "titleBar.menu.help.about": "О Vibe",
   "titleBar.menu.help.checkForUpdates": "Проверить обновления",
   "titleBar.menu.help.feedback": "Обратная связь",
   "sidebar.menu.community": "Сообщество",

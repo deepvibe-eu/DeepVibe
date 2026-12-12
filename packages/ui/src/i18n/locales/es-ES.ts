@@ -1580,7 +1580,7 @@ const esES: Record<string, string> = {
   "titleBar.menu.view.actualSize": "Tamaño real",
   "titleBar.menu.view.zoomIn": "Acercar",
   "titleBar.menu.view.zoomOut": "Alejar",
-  "titleBar.menu.help.about": "Acerca de DeepVibe",
+  "titleBar.menu.help.about": "Acerca de tu Vibe",
   "titleBar.menu.help.checkForUpdates": "Buscar actualizaciones",
   "titleBar.menu.help.feedback": "Comentarios",
   "sidebar.menu.community": "Comunidad",
