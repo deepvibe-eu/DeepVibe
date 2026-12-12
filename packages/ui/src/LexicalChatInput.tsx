@@ -74,6 +74,7 @@ export interface LexicalChatInputHandle {
   getMarkdown: () => string;
   getText: () => string;
   appendText: (text: string) => void;
+  insertText: (text: string) => void;
   appendFileMention: (
     label: string,
     value: string,
@@ -419,6 +420,30 @@ function appendEditorFileMention(
     },
     { tag: PROGRAMMATIC_UPDATE_TAG },
   );
+}
+
+function insertEditorText(editor: LexicalEditor, text: string) {
+  editor.update(
+    () => {
+      const selection = $getSelection();
+      if ($isRangeSelection(selection)) {
+        selection.insertText(text);
+        return;
+      }
+
+      // 没有光标时（例如用户刚从工具栏点选 emoji），退化为在末尾插入一个文本节点。
+      const root = $getRoot();
+      const lastChild = root.getLastChild();
+      const paragraph = $isParagraphNode(lastChild) ? lastChild : $createParagraphNode();
+      if (!$isParagraphNode(lastChild)) {
+        root.append(paragraph);
+      }
+      paragraph.append($createTextNode(text));
+      paragraph.selectEnd();
+    },
+    { tag: PROGRAMMATIC_UPDATE_TAG },
+  );
+  editor.focus();
 }
 
 function appendEditorPlainText(editor: LexicalEditor, text: string) {
@@ -1274,6 +1299,7 @@ function EditorApiPlugin({
       getMarkdown: () => getEditorMarkdown(editor.getEditorState()),
       getText: () => getEditorMarkdown(editor.getEditorState()),
       appendText: (text: string) => appendEditorPlainText(editor, text),
+      insertText: (text: string) => insertEditorText(editor, text),
       appendFileMention: (
         label: string,
         value: string,

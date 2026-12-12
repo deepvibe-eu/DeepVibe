@@ -28,6 +28,7 @@ import {
 import { appendWorkspaceFileMentionToComposer } from "@/lib/workspaceFileComposer.js";
 import { usePromptEditorDragState } from "@/prompt-editor/usePromptEditorDragState.js";
 import { ChatPromptActionMenu } from "@/prompt-editor/ChatPromptActionMenu.js";
+import { ComposerEmojiPicker } from "@/prompt-editor/ComposerEmojiPicker.js";
 import { useComposerToolbarFit } from "@/prompt-editor/useComposerToolbarFit.js";
 
 function runAfterFrame(callback: () => void) {
@@ -156,6 +157,33 @@ export function ChatPromptEditor({
   const [internalTriggerPanelContainer, setInternalTriggerPanelContainer] =
     useState<HTMLDivElement | null>(null);
   const resolvedTriggerPanelContainer = triggerPanelContainer ?? internalTriggerPanelContainer;
+  const formRef = useRef<HTMLFormElement | null>(null);
+  const [emojiPickerOpen, setEmojiPickerOpen] = useState(false);
+
+  useEffect(() => {
+    const handleShortcut = (event: KeyboardEvent) => {
+      if (
+        disabled ||
+        event.repeat ||
+        event.code !== "KeyE" ||
+        !event.shiftKey ||
+        !event.altKey ||
+        event.ctrlKey ||
+        event.metaKey
+      ) {
+        return;
+      }
+      const target = event.target;
+      if (!(target instanceof Node) || !formRef.current?.contains(target)) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      setEmojiPickerOpen(true);
+    };
+    document.addEventListener("keydown", handleShortcut, true);
+    return () => document.removeEventListener("keydown", handleShortcut, true);
+  }, [disabled]);
   const latestTextRef = useRef(initialValue ?? "");
   const hasSyncedInitialValueRef = useRef(false);
   const {
@@ -332,7 +360,12 @@ export function ChatPromptEditor({
       : undefined;
 
   return (
-    <form onSubmit={handleSubmit} onKeyDown={handleKeyDown} className={cn("relative", className)}>
+    <form
+      ref={formRef}
+      onSubmit={handleSubmit}
+      onKeyDown={handleKeyDown}
+      className={cn("relative", className)}
+    >
       {triggerPanelContainer ? null : (
         <div
           ref={setInternalTriggerPanelContainer}
@@ -430,6 +463,15 @@ export function ChatPromptEditor({
                 </Button>
               </ControlHintTooltip>
             ) : null}
+            <ComposerEmojiPicker
+              open={emojiPickerOpen}
+              onOpenChange={setEmojiPickerOpen}
+              disabled={disabled}
+              disabledReason={disabledReason}
+              onPick={(emoji) => {
+                resolvedInputApiRef.current?.insertText(emoji);
+              }}
+            />
             {betweenCancelAndSubmitAction}
             {submitControl ?? (
               <ControlHintTooltip title={submitLabel} shortcut={enterSubmits ? "Enter" : undefined}>
