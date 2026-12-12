@@ -12,6 +12,7 @@ import { normalizeModelToolInput } from "./tool-input-normalization.js";
 import type { AiSdkGenerateTextResult } from "./runner-runtime.js";
 import { asRecord, isRecord, numberProperty, stringProperty } from "./runner-record.js";
 import { normalizeModelToolName } from "./tool-call-validation.js";
+import { providerOptionsFromProviderMetadata } from "./tool-call-provider-options.js";
 
 export function normalizeUsage(usage?: Partial<LanguageModelUsage>): ModelUsage {
   const rawUsage = isRecord(usage?.raw) ? usage.raw : undefined;
@@ -186,6 +187,7 @@ export function normalizeToolCalls(
       input?: unknown;
       args?: unknown;
       providerExecuted?: boolean;
+      providerMetadata?: unknown;
     };
     const id = value.toolCallId ?? value.id ?? crypto.randomUUID();
     const name = normalizeModelToolName(value.toolName ?? value.name, {
@@ -199,6 +201,7 @@ export function normalizeToolCalls(
       id,
       name,
       providerExecuted: value.providerExecuted,
+      providerOptions: providerOptionsFromProviderMetadata(value.providerMetadata),
       // 上游会把 JSON "null" 转成原生 null；显式 null 不能被
       // nullish fallback 擦成旧版 args，否则 runtime 与 provider-visible input 漂移。
       input: normalizeModelToolInput(value.input !== undefined ? value.input : value.args, {

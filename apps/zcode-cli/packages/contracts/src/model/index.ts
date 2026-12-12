@@ -324,6 +324,8 @@ export interface ModelToolCall {
   name: string;
   input: unknown;
   providerExecuted?: boolean;
+  /** Provider-spezifische Request-Metadaten, z. B. Googles thoughtSignature. */
+  providerOptions?: Record<string, unknown>;
 }
 
 export type AttachmentKind = "local_file" | "resource" | "inline";

@@ -96,6 +96,7 @@ export interface ToolCallState {
   id: ToolCallId;
   name: string;
   input: unknown;
+  providerOptions?: Record<string, unknown>;
   status: ToolCallStateStatus;
   scheduledAt?: Date;
   startedAt?: Date;

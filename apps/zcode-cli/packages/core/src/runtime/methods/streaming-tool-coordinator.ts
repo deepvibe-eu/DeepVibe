@@ -242,6 +242,9 @@ async function executeDuringStream(
     id: options.toolCall.id as ToolCallId,
     input: options.toolCall.input,
     name: toolName,
+    ...(options.toolCall.providerOptions
+      ? { providerOptions: options.toolCall.providerOptions }
+      : {}),
   };
   const partID = createPartId();
   const input = toRecordInput(toolCall.input);
@@ -302,6 +305,9 @@ async function executeDuringStream(
           callID: toolCall.id,
           declarationIndex: options.declarationIndex,
           tool: toolCall.name,
+          metadata: toolCall.providerOptions
+            ? { providerOptions: toolCall.providerOptions }
+            : undefined,
           state: {
             status: "running",
             input,

@@ -11,6 +11,7 @@ export class StreamingToolCallAssembler {
   private readonly logger?: Logger;
   private readonly normalizedToolCalls = new Map<string, ModelToolCall>();
   private readonly providerExecutedById = new Map<string, boolean>();
+  private readonly providerOptionsById = new Map<string, Record<string, unknown>>();
   private readonly streamingInputIds = new Set<string>();
 
   constructor(options: StreamingToolCallAssemblerOptions = {}) {
@@ -41,6 +42,7 @@ export class StreamingToolCallAssembler {
   flush(): ModelStreamEvent[] {
     this.completedStreamingInputIds.clear();
     this.providerExecutedById.clear();
+    this.providerOptionsById.clear();
     this.streamingInputIds.clear();
     return [];
   }
@@ -76,6 +78,11 @@ export class StreamingToolCallAssembler {
   }
 
   private handleToolCall(toolCall: ModelToolCall): ModelStreamEvent[] {
+    if (toolCall.providerOptions) {
+      // The final tool-call event can be dropped by the input lifecycle gate;
+      // keep its provider metadata so the later synthetic call can still carry it.
+      this.providerOptionsById.set(toolCall.id, toolCall.providerOptions);
+    }
     if (this.normalizedToolCalls.has(toolCall.id)) {
       return [];
     }
@@ -98,6 +105,7 @@ export class StreamingToolCallAssembler {
     });
     const normalizedToolCall = {
       ...toolCall,
+      providerOptions: toolCall.providerOptions ?? this.providerOptionsById.get(toolCall.id),
       input: normalizeModelToolInput(toolCall.input, {
         logger: this.logger,
         source: "streamText",
@@ -110,6 +118,7 @@ export class StreamingToolCallAssembler {
     };
     this.completedStreamingInputIds.delete(toolCall.id);
     this.providerExecutedById.delete(toolCall.id);
+    this.providerOptionsById.delete(toolCall.id);
     this.streamingInputIds.delete(toolCall.id);
     this.normalizedToolCalls.set(normalizedToolCall.id, normalizedToolCall);
     return [{ type: "tool_call", toolCall: normalizedToolCall }];

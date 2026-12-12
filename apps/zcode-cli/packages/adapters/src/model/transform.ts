@@ -272,6 +272,9 @@ function toAiSdkAssistantContent(
         toolCallId: toolCall.id,
         toolName: projectToolNameForProvider(toolCall.name, options),
         input: toolCall.input,
+        ...(toolCall.providerOptions
+          ? { providerOptions: toolCall.providerOptions as AiSdkProviderOptions }
+          : {}),
       }),
     ) ?? [];
 

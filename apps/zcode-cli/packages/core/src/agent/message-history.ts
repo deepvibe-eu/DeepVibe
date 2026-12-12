@@ -19,6 +19,7 @@ export interface ToolCallInput {
   id: string;
   name: string;
   input: unknown;
+  providerOptions?: Record<string, unknown>;
 }
 
 export type ReasoningContentInput = ModelReasoningContentBlock;
@@ -198,6 +199,7 @@ export class MessageHistoryImpl implements MessageHistory {
           id: tc.id,
           name: tc.name,
           input: tc.input,
+          ...(tc.providerOptions ? { providerOptions: tc.providerOptions } : {}),
         })),
         ...(model ? { providerId: model.providerId, modelId: model.modelId } : {}),
       },
@@ -369,6 +371,7 @@ export function createRuntimeAssistantEntry(
         id: toolCall.id,
         name: toolCall.name,
         input: toolCall.input,
+        ...(toolCall.providerOptions ? { providerOptions: toolCall.providerOptions } : {}),
       })),
       ...(model ? { providerId: model.providerId, modelId: model.modelId } : {}),
     },

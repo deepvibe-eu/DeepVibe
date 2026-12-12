@@ -156,6 +156,7 @@ export class TurnMachineImpl implements TurnMachine {
         id: tc.id as ToolCallId,
         name: tc.name,
         input: tc.input,
+        ...(tc.providerOptions ? { providerOptions: tc.providerOptions } : {}),
         status: "scheduled" as TurnState["toolCalls"][number]["status"],
         scheduledAt: new Date(),
       })),

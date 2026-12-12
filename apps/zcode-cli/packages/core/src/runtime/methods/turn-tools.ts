@@ -63,6 +63,7 @@ export async function executeToolCallsForModelStep(
     // 让 executor 强制走 registry miss，而不是把 storage 占位值当成真实工具。
     name: tc.name,
     input: tc.input,
+    ...(tc.providerOptions ? { providerOptions: tc.providerOptions } : {}),
   }));
   const streamedResultsById = new Map(
     (options.streamedToolResults ?? []).map((entry) => [entry.toolCallId, entry]),
@@ -204,7 +205,12 @@ export async function executeToolCallsForModelStep(
               callID: toolCall.id,
               declarationIndex: persisted.declarationIndex,
               tool: projectedToolName.toolName,
-              metadata: projectedToolName.metadata,
+              metadata: {
+                ...projectedToolName.metadata,
+                ...(toolCall.providerOptions
+                  ? { providerOptions: toolCall.providerOptions }
+                  : {}),
+              },
               state: {
                 status: "running",
                 input: persisted.input,
@@ -308,7 +314,16 @@ export async function executeToolCallsForModelStep(
           callID: result.toolCallId,
           declarationIndex: persisted.declarationIndex,
           tool: projectedResultToolName.toolName,
-          metadata: projectedResultToolName.metadata,
+          metadata: {
+            ...projectedResultToolName.metadata,
+            ...(options.toolCalls.find((tc) => tc.id === result.toolCallId)?.providerOptions
+              ? {
+                  providerOptions: options.toolCalls.find(
+                    (tc) => tc.id === result.toolCallId,
+                  )?.providerOptions,
+                }
+              : {}),
+          },
           state: result.success
             ? {
                 status: "completed",

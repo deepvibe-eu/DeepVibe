@@ -63,6 +63,9 @@ export async function persistPendingToolPart(
       metadata: {
         ...projected.metadata,
         ...options.metadata,
+        ...(options.toolCall.providerOptions
+          ? { providerOptions: options.toolCall.providerOptions }
+          : {}),
       },
       state: {
         status: "pending",

@@ -136,6 +136,12 @@ export async function hydrateMessageHistoryFromSession(input: {
           id: part.callID,
           input: part.state.input,
           name: providerToolNameFromPart(part),
+          ...(part.metadata?.providerOptions &&
+          typeof part.metadata.providerOptions === "object"
+            ? {
+                providerOptions: part.metadata.providerOptions as Record<string, unknown>,
+              }
+            : {}),
         }),
       ),
       reasoning,

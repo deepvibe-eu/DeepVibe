@@ -3661,6 +3661,9 @@
             "optionSpecs": {
               "maxOutputTokens": {
                 "max": 65536
+              },
+              "reasoningLevel": {
+                "map": "{}"
               }
             }
           }
