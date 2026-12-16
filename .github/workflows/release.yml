@@ -54,6 +54,9 @@ jobs:
       - name: Build and package
         env:
           ZCODE_ENV: production
+          # Flavor-CDN: DeepVibe-Assets liegen unter /cdn/deepvibe; Flavor-Workflows
+          # setzen analog ihren eigenen Slug (kimivibe, lamavibe, ...).
+          ZCODE_CDN_BASE_URL: https://deepvibe.eu/cdn/deepvibe
           # Tag-Version (v1.0.2 → 1.0.2) in das Produkt backen; sonst maßgeblich
           # die registrierte Flavor-Version in flavors/versions.json.
           ZCODE_APP_VERSION: ${{ github.event.inputs.tag || github.ref_name }}

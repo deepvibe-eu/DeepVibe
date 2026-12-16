@@ -4,7 +4,10 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { defineConfig } from "tsup";
 import { getBuildMetadata } from "./scripts/build-metadata.mjs";
-import { resolveDesktopProductFlavor } from "./scripts/desktop-product-identity.mjs";
+import {
+  resolveDesktopProductFlavor,
+  resolveFlavorCdnBaseUrl,
+} from "./scripts/desktop-product-identity.mjs";
 // tsup 会先打包配置文件；动态加载构建工具，避免其 import.meta.dirname 被重定位到 desktop。
 const { loadBuiltinProviderConfig } = await import(
   pathToFileURL(resolve(import.meta.dirname, "../../scripts/builtin-provider-config.mjs")).href
@@ -62,7 +65,13 @@ const env = loadEnvFiles();
 const { environment: zcodeEnv } = await loadBuiltinProviderConfig();
 // 安装包身份与后端环境分轴：ZCODE_PREVIEW_IDENTITY=1 让生产后端的构建仍以 ZCode Preview 身份打包运行。
 const zcodeProductFlavor = resolveDesktopProductFlavor({ ...process.env, ZCODE_ENV: zcodeEnv });
-console.log(`[tsup] ZCODE_ENV=${zcodeEnv} ZCODE_PRODUCT_FLAVOR=${zcodeProductFlavor}`);
+// Flavor-spezifische CDN-Base: explizites ZCODE_CDN_BASE_URL gewinnt, sonst
+// automatisch der Flavor-Slug (alle Flavor-Versionen teilen sich 1.0.9).
+const zcodeCdnBaseUrl =
+  env.ZCODE_CDN_BASE_URL?.trim() || resolveFlavorCdnBaseUrl(zcodeProductFlavor);
+console.log(
+  `[tsup] ZCODE_ENV=${zcodeEnv} ZCODE_PRODUCT_FLAVOR=${zcodeProductFlavor} ZCODE_CDN_BASE_URL=${zcodeCdnBaseUrl}`,
+);
 
 export function resolveDesktopTsupBundleSecurityOptions(
   runtimeEnv: Record<string, string | undefined> = process.env,
@@ -108,8 +117,8 @@ function createSharedDefines() {
     __ZCODE_CUA_HELPER_BUILD_ID__: JSON.stringify(
       process.env.ZCODE_CUA_HELPER_BUILD_ID?.trim() ?? "",
     ),
-    // 客户端只有一个 CDN 配置，与发布端 OSS 目标列表分离。
-    __ZCODE_CDN_BASE_URL__: JSON.stringify(env.ZCODE_CDN_BASE_URL?.trim() || ""),
+    // 客户端只有一个 CDN 配置，与发布端 OSS 目标列表分离；默认按 Flavor 隔离。
+    __ZCODE_CDN_BASE_URL__: JSON.stringify(zcodeCdnBaseUrl),
   };
 }
 

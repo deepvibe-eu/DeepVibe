@@ -277,6 +277,29 @@ export function resolveDesktopProductFlavor(env = process.env) {
   return normalizeDesktopZCodeEnv(env) === "production" ? "production" : "preview";
 }
 
+export const DEFAULT_DESKTOP_CDN_BASE_ROOT = "https://deepvibe.eu/cdn";
+
+// 每个 Flavor 使用独立 CDN 子目录，避免同为 1.0.9 的 Manifest/Komponenten sich
+// gegenseitig überschreiben. Preview/DeepSeek-Identitäten teilen sich das DeepVibe-Set.
+export const desktopFlavorCdnSlugs = Object.freeze({
+  production: "deepvibe",
+  preview: "deepvibe",
+  deepseek: "deepvibe",
+  kimi: "kimivibe",
+  lama: "lamavibe",
+  klaus: "klausvibe",
+  mini: "minivibe",
+  twin: "twinvibe",
+});
+
+export function resolveFlavorCdnSlug(flavor) {
+  return desktopFlavorCdnSlugs[flavor] ?? desktopFlavorCdnSlugs.production;
+}
+
+export function resolveFlavorCdnBaseUrl(flavor) {
+  return `${DEFAULT_DESKTOP_CDN_BASE_ROOT}/${resolveFlavorCdnSlug(flavor)}`;
+}
+
 export function resolveDesktopProductIdentity(env = process.env) {
   return desktopProductIdentities[resolveDesktopProductFlavor(env)];
 }

@@ -246,8 +246,14 @@ async function resolveFreshComponentManifest(
     if (!manifestRef && hasConfiguredManifestSource) {
       // server-bundle 的身份判断与安装必须来自同一 manifest；404 后
       // 不能继续走 installer 再请求一次，否则发布切换时可能部署另一份制品。
+      const requestedBases = [
+        ...(options.remoteCdnBaseUrl?.trim() ? [options.remoteCdnBaseUrl.trim()] : []),
+        ...(options.remoteCdnBaseUrls ?? []).map((baseUrl) => baseUrl.trim()).filter(Boolean),
+      ];
+      const baseHint =
+        requestedBases.length > 0 ? ` (tried ${[...new Set(requestedBases)].join(", ")})` : "";
       throw new Error(
-        `[remote-assets] manifest not found for ${platformArch}: manifest-${platformArch}.json`,
+        `[remote-assets] manifest not found for ${platformArch} (version ${ZCODE_VERSION})${baseHint}: manifest-${platformArch}.json`,
       );
     }
     return manifestRef;
