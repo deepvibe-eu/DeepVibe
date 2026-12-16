@@ -580,6 +580,9 @@ export function buildHostProcessEnv(hostProcessLocalEnv: Record<string, string>)
     // 显式注入编译期产品身份，保证主进程与 host 的身份语义一致；地址独立解析。
     // inheritedEnv 从 .env 通用变量补齐 DeepVibe/ZAI 链接，未覆盖时统一使用线上默认值。
     ZCODE_ENV,
+    // 共享的 CLI/Agent bundle 没有编译期 flavor define；不传的话所有 Flavor 都会
+    // 回落到 `.deepvibe`，Session-DB 便不再隔离。这里显式下发 Main 解析出的身份。
+    ZCODE_PRODUCT_FLAVOR,
     // Preview 与生产版共享任务、配置和凭据，但不同版本的 Helper 不能互相覆盖或触发降级保护。
     // 只隔离 computer-use 下的运行组件，不改写 ZCODE_HOME / ZCODE_DATA_BASE_DIR 业务数据根。
     ...(isPreviewPackagedRuntime

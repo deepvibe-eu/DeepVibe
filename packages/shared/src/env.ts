@@ -50,8 +50,24 @@ export function normalizeZCodeProductFlavor(
   return zcodeEnv === "production" ? "production" : "preview";
 }
 
+/**
+ * 桌面 Main/Host 通过编译期 define 固定身份；但共享的 CLI/Agent bundle（zcode.cjs）
+ * 没有这个 define，会在运行时回落到 production → `.deepvibe`，导致各 Flavor 的
+ * Session-DB 全写进 DeepVibe。桌面启动 Agent/Host 时显式注入 ZCODE_PRODUCT_FLAVOR，
+ * 这里只在编译期值缺失时读取它，保证所有 Flavor 使用各自的数据目录。
+ */
+function readRuntimeProductFlavor(): string | undefined {
+  if (typeof process === "undefined") {
+    return undefined;
+  }
+  return process.env?.ZCODE_PRODUCT_FLAVOR;
+}
+
+const COMPILE_TIME_PRODUCT_FLAVOR =
+  typeof __ZCODE_PRODUCT_FLAVOR__ !== "undefined" ? __ZCODE_PRODUCT_FLAVOR__ : undefined;
+
 export const ZCODE_PRODUCT_FLAVOR = normalizeZCodeProductFlavor(
-  typeof __ZCODE_PRODUCT_FLAVOR__ !== "undefined" ? __ZCODE_PRODUCT_FLAVOR__ : undefined,
+  COMPILE_TIME_PRODUCT_FLAVOR ?? readRuntimeProductFlavor(),
   ZCODE_ENV,
 );
 
