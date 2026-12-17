@@ -51,6 +51,20 @@ The migration logic is first exercised against a **copy** of the real DeepVibe d
 changed only after the copy proves that all counts, history, groups, automations and archived/pinned
 flags are preserved.
 
+## CLI (first slice)
+
+```bash
+zcode workspace relink --from <old-path> --to <new-path> [--dry-run | --apply] [--json] \
+  [--data-root <dir>] [--backup-dir <dir>]
+```
+
+- Default is a preview; `--apply` writes consistent SQLite backups (`VACUUM INTO`) under
+  `<data-root>/backups/relink-<timestamp>` before changing anything.
+- The old directory may already be gone (recovery after a move); the target directory must exist.
+- DeepVibe must be closed while applying. Open tabs/recents UI integration is still pending.
+- Tested on copies of the live DeepVibe data (Hermes → test path, missing old path, target collision,
+  backup restore).
+
 ## Acceptance
 
 - After relinking a test workspace on a DB copy, every session/message/part/task/group/automation
