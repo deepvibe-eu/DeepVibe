@@ -761,7 +761,7 @@ async function main() {
         "src",
         "assets",
         "brand",
-        "deepseek-whale-white.png",
+        "deepvibe-startup.png",
       );
     }
     if (existsSync(sourcePath)) {

@@ -55,6 +55,7 @@ Also available through:
 - 2026-10-31: Updated to DeepVibe v1.0.7 (international MiniMax and Kimi endpoints, M3.1 Flash).
 - 2026-11-20: Updated to DeepVibe v1.0.8 (Linux tray, compact splash, GitHub editor themes, paid plugin filter, forward-compatible provider config).
 - 2026-12-12: Updated to DeepVibe v1.0.9 (bundled Ubuntu/JetBrains Mono/Noto CJK/emoji fonts, composer emoji picker with Shift+Alt+E, English fallback for unset locales).
+- 2026-12-17: Updated to DeepVibe v1.10.0 (workspace folder relink via CLI and workspace menu, per-flavor session database isolation, updated DeepVibe and Claude icons).
 
 ## Setup
 
