@@ -5,6 +5,7 @@ import {
   mkdirSync,
   readFileSync,
   renameSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -61,6 +62,10 @@ export function relinkLocalWorkspace(options: RelinkOptions): RelinkResult {
   const newPath = resolve(options.to);
   if (oldPath === newPath) {
     throw new Error("--from and --to are identical");
+  }
+  // 旧目录可以已被移动/删除（这正是恢复场景）；新目录必须是真实存在的目录。
+  if (!existsSync(newPath) || !statSync(newPath).isDirectory()) {
+    throw new Error(`target directory does not exist: ${newPath}`);
   }
   const oldPid = projectIdFromDirectory(oldPath);
   const newPid = projectIdFromDirectory(newPath);
