@@ -9,7 +9,6 @@ import {
   writeFileSync,
 } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { DatabaseSync } from "node:sqlite";
 import {
   backupSqlite,
   openDb,
@@ -357,7 +356,7 @@ export function relinkLocalWorkspace(options: RelinkOptions): RelinkResult {
   }
 }
 
-function tableCountWhere(db: DatabaseSync, table: string, column: string, value: string): number {
+function tableCountWhere(db: ReturnType<typeof openDb>, table: string, column: string, value: string): number {
   const row = db
     .prepare(`SELECT count(*) AS n FROM ${quoteIdentifier(table)} WHERE ${quoteIdentifier(column)} = ?`)
     .get(value) as { n: number } | undefined;
