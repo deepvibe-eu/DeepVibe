@@ -1,10 +1,15 @@
 import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { createRequire } from "node:module";
-import { basename, dirname, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 
 // tsup/esbuild rewrites direct node:sqlite imports to the non-existent npm "sqlite" package.
-const { DatabaseSync } = createRequire(import.meta.url)("node:sqlite") as typeof import("node:sqlite");
+const nodeRequire = createRequire(
+  typeof import.meta.url === "string" && import.meta.url
+    ? import.meta.url
+    : join(process.cwd(), "package.json"),
+);
+const { DatabaseSync } = nodeRequire("node:sqlite") as typeof import("node:sqlite");
 type Db = InstanceType<typeof DatabaseSync>;
 
 export function projectIdFromDirectory(directory: string): string {
