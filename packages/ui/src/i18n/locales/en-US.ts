@@ -1658,6 +1658,13 @@ const enUS: Record<string, string> = {
   "workspaceSidebar.searchArchivedTasksPlaceholder": "Search archived tasks...",
   "workspaceSidebar.closeTaskSearch": "Close task search",
   "workspaceSidebar.remove": "Remove",
+  "workspaceSidebar.relink": "Change workspace folder…",
+  "workspaceSidebar.relink.title": "Change workspace folder?",
+  "workspaceSidebar.relink.description":
+    "Move {workspace} to {target}? Sessions, tasks, groups, automations, archive state and project memory are preserved. Stop running tasks and close other windows using this workspace first.",
+  "workspaceSidebar.relink.confirm": "Change folder",
+  "workspaceSidebar.relink.success": "Workspace moved to {path}",
+  "workspaceSidebar.relink.error": "Could not change workspace folder: {error}",
   "workspaceSidebar.removeRunningWorkspace.title": "Remove a running project?",
   "workspaceSidebar.removeRunningWorkspace.description":
     "This project still has a running chat or Agent. Removing it will stop and release the related runtime state, but task history will not be deleted.",

@@ -88,6 +88,8 @@ import {
   scanWindowsReservedDeviceNameFiles,
 } from "@/lib/workspaceRemovalSafety.js";
 import { useConfirmDialog } from "@/hooks/useConfirmDialog.js";
+import { useOptionalPlatform } from "@/hooks/usePlatform.js";
+import { useTabStore } from "@/store/TabStoreProvider.js";
 import { toast } from "@/components/ui/toast.js";
 
 export type SortableBindings = Pick<ReturnType<typeof useSortable>, "attributes" | "listeners">;
@@ -208,6 +210,8 @@ export const WorkspaceSidebarItem = memo(function WorkspaceSidebarItem({
   const confirmDialog = useConfirmDialog();
   const baseServices = useBaseWorkspaceServices();
   const zcodeTaskService = services.zcodeTaskService;
+  const platform = useOptionalPlatform();
+  const addTab = useTabStore((state) => state.addTab);
   const taskItemsRef = useRef(taskItems);
   taskItemsRef.current = taskItems;
   const workspaceZCodeStateRef = useRef(workspaceZCodeState);
@@ -424,6 +428,81 @@ export const WorkspaceSidebarItem = memo(function WorkspaceSidebarItem({
     tab.id,
     tab.workspaceIdentity,
     tab.workspacePath,
+    zcodeTaskService,
+  ]);
+
+  const handleRelinkWorkspace = useCallback(async () => {
+    if (isRemoteWorkspace || isHomeWorkspace || !platform) return;
+    const oldPath = tab.workspacePath;
+    let newPath: string | null;
+    try {
+      newPath = await platform.selectDirectory();
+    } catch (error) {
+      logger.error("[WorkspaceSidebarItem] selectDirectory failed", { error, oldPath });
+      return;
+    }
+    if (!newPath || newPath === oldPath) return;
+    const confirmed = await confirmDialog({
+      title: intl.formatMessage({ id: "workspaceSidebar.relink.title" }),
+      description: intl.formatMessage(
+        { id: "workspaceSidebar.relink.description" },
+        { workspace: workspaceSidebarLabel, target: newPath },
+      ),
+      confirmLabel: intl.formatMessage({ id: "workspaceSidebar.relink.confirm" }),
+      cancelLabel: intl.formatMessage({ id: "common.cancel" }),
+      confirmVariant: "destructive",
+    });
+    if (!confirmed) return;
+    try {
+      await zcodeTaskService.relinkWorkspace({
+        workspacePath: oldPath,
+        newWorkspacePath: newPath,
+      });
+      if (baseServices.settingService) {
+        const settings = await baseServices.settingService.get();
+        const updated = [
+          newPath,
+          ...settings.recentProjects.filter((path) => path !== oldPath && path !== newPath),
+        ].slice(0, 10);
+        await baseServices.settingService.update({ recentProjects: updated });
+      }
+      invalidateTaskQueryCacheByScopes([
+        { workspacePath: oldPath },
+        { workspacePath: newPath },
+      ]);
+      addTab(newPath);
+      onStartDraftInWorkspace(newPath);
+      closeTab(tab.id);
+      toast(
+        intl.formatMessage({ id: "workspaceSidebar.relink.success" }, { path: newPath }),
+      );
+    } catch (error) {
+      logger.error("[WorkspaceSidebarItem] relinkWorkspace failed", {
+        error,
+        oldPath,
+        newPath,
+      });
+      toast(
+        intl.formatMessage(
+          { id: "workspaceSidebar.relink.error" },
+          { error: error instanceof Error ? error.message : String(error) },
+        ),
+        { durationMs: 8000, variant: "warning" },
+      );
+    }
+  }, [
+    addTab,
+    baseServices.settingService,
+    closeTab,
+    confirmDialog,
+    intl,
+    isHomeWorkspace,
+    isRemoteWorkspace,
+    onStartDraftInWorkspace,
+    platform,
+    tab.id,
+    tab.workspacePath,
+    workspaceSidebarLabel,
     zcodeTaskService,
   ]);
 
@@ -930,6 +1009,22 @@ export const WorkspaceSidebarItem = memo(function WorkspaceSidebarItem({
                             onOpenMcpSync={() => setRemoteMcpSyncOpen(true)}
                             onOpenPluginSync={() => setRemotePluginSyncOpen(true)}
                           />
+                          {!isRemoteWorkspace && !isHomeWorkspace && platform ? (
+                            <DropdownMenuItem
+                              data-testid={`workspace-relink-${tab.workspacePath}`}
+                              onMouseDown={(event) => {
+                                event.preventDefault();
+                                event.stopPropagation();
+                              }}
+                              onSelect={(event) => {
+                                event.preventDefault();
+                                void handleRelinkWorkspace();
+                              }}
+                            >
+                              <FolderOpen className="h-3.5 w-3.5" />
+                              {intl.formatMessage({ id: "workspaceSidebar.relink" })}
+                            </DropdownMenuItem>
+                          ) : null}
                           <DropdownMenuItem
                             data-testid={testId(TID_WORKSPACE_CLOSE, tab.workspacePath)}
                             onMouseDown={(event) => {

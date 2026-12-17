@@ -1717,6 +1717,13 @@ const deDE: Record<string, string> = {
   "workspaceSidebar.searchArchivedTasksPlaceholder": "Archivierte Aufgaben suchen…",
   "workspaceSidebar.closeTaskSearch": "Aufgabensuche schließen",
   "workspaceSidebar.remove": "Entfernen",
+  "workspaceSidebar.relink": "Arbeitsverzeichnis ändern…",
+  "workspaceSidebar.relink.title": "Arbeitsverzeichnis ändern?",
+  "workspaceSidebar.relink.description":
+    "„{workspace}“ nach „{target}“ verschieben? Sessions, Aufgaben, Gruppen, Automationen, Archivstatus und Projekt-Memory bleiben erhalten. Stoppe laufende Aufgaben und schließe andere Fenster mit diesem Arbeitsbereich.",
+  "workspaceSidebar.relink.confirm": "Ordner ändern",
+  "workspaceSidebar.relink.success": "Arbeitsbereich nach {path} verschoben",
+  "workspaceSidebar.relink.error": "Arbeitsverzeichnis konnte nicht geändert werden: {error}",
   "workspaceSidebar.removeRunningWorkspace.title": "Laufendes Projekt entfernen?",
   "workspaceSidebar.removeRunningWorkspace.description":
     "In diesem Projekt läuft noch ein Chat oder Agent. Wenn du es entfernst, wird der zugehörige Laufzeitzustand beendet und freigegeben; der Aufgabenverlauf wird jedoch nicht gelöscht.",

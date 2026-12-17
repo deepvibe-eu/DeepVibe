@@ -3,6 +3,8 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { getZCodeDataRootDir } from "../paths.js";
+import { relinkLocalWorkspace } from "../session/workspaceRelink/workspace-relink.js";
 import {
   Emitter,
   Event,
@@ -3039,6 +3041,34 @@ export function createZCodeTaskServiceAdapter(
       const meta = await updateIndexedTaskState(params, { archived: false });
       emitWorkspaceTaskListChanged(params, meta, "task_unarchived");
       return meta;
+    },
+
+    async relinkWorkspace(params) {
+      // 先释放该 workspace 的 Agent；否则旧进程仍持有旧路径并在 SQLite 上继续写入。
+      await options.zcodeAgentService.disposeWorkspace({ workspacePath: params.workspacePath });
+      const result = relinkLocalWorkspace({
+        from: params.workspacePath,
+        to: params.newWorkspacePath,
+        dataRoot: getZCodeDataRootDir(),
+        apply: true,
+        dryRun: false,
+        json: false,
+        // 设置由 Renderer 通过 settingService 更新，避免 Host 缓存与磁盘互相覆盖。
+        skipSettings: true,
+      });
+      return {
+        oldPath: result.oldPath,
+        newPath: result.newPath,
+        oldProjectIds: result.oldProjectIds,
+        newProjectId: result.newProjectId,
+        sessions: result.sessions,
+        tasks: result.tasks,
+        archived: result.archived,
+        pinned: result.pinned,
+        groupMembers: result.groupMembers,
+        automations: result.automations,
+        ...(result.backupDir ? { backupDir: result.backupDir } : {}),
+      };
     },
 
     async branchTaskFromPrompt(): Promise<ZCodeTaskCreateResult> {
