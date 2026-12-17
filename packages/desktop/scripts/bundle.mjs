@@ -15,7 +15,6 @@ import { collectRuntimeModuleClosureEntries } from "./runtime-dependency-closure
 import {
   resolveDesktopProductIdentity,
   resolveDesktopProductFlavor,
-  resolveFlavorCdnBaseUrl,
 } from "./desktop-product-identity.mjs";
 import {
   findDesktopNativePackageViolations,
@@ -49,10 +48,6 @@ const desktopDistDir = process.env.ZCODE_DESKTOP_DIST_DIR || "dist";
 const desktopDistRoot = resolve(desktopRoot, desktopDistDir);
 const desktopProductIdentity = resolveDesktopProductIdentity(process.env);
 const desktopProductFlavor = resolveDesktopProductFlavor(process.env);
-// 本地 Linux-Packaging muss dieselbe Flavor-CDN-Base wie der Workflow backen.
-if (!process.env.ZCODE_CDN_BASE_URL?.trim()) {
-  process.env.ZCODE_CDN_BASE_URL = resolveFlavorCdnBaseUrl(desktopProductFlavor);
-}
 
 const osAliasMap = new Map([
   ["mac", "mac"],
