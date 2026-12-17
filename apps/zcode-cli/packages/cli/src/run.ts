@@ -12,6 +12,7 @@ import {
 } from "./env.js";
 import { formatCliHelp } from "./help.js";
 import { runHooksCommand } from "./hooks-trust-command.js";
+import { runWorkspaceCommand } from "./workspace-command.js";
 import { detectCliLocale } from "./locale.js";
 import { loadBootstrapModule } from "./bootstrap-loader.js";
 import { runEmbeddedSearchCli } from "./internal-search/embedded-search-cli.js";
@@ -308,6 +309,10 @@ export const run = async (ctx: RunContext, deps: RunDependencies = {}): Promise<
 
   if (ctx.argv[0] === "hooks") {
     return await runHooksCommand(ctx, deps, version);
+  }
+
+  if (ctx.argv[0] === "workspace") {
+    return await runWorkspaceCommand(ctx);
   }
 
   let parsed: ReturnType<typeof parseGlobalArgs>;
