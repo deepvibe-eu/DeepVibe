@@ -8,7 +8,7 @@ import alibabaModelStudioLogo from "@/assets/provider-icons/model-provider-aliba
 import anthropicLogo from "@/assets/provider-icons/model-provider-anthropic.png";
 import bigModelLogo from "@/assets/provider-icons/logo-bigmodel.svg";
 import deepSeekLogo from "@/assets/brand/deepvibe-logo.png";
-import geminiLogo from "@/assets/provider-icons/model-provider-gemini.svg";
+import geminiLogo from "@/assets/provider-icons/model-provider-gemini.webp";
 import miniMaxLogo from "@/assets/provider-icons/model-provider-minimax.png";
 import moonshotKimiLogo from "@/assets/provider-icons/model-provider-moonshot-kimi.png";
 import ollamaLogo from "@/assets/provider-icons/model-provider-ollama.png";
