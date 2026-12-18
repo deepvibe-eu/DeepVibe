@@ -47,6 +47,20 @@ function stripUnsupportedFields(body: string): string | undefined {
       changed = true;
     }
   }
+  // AI SDK's openai-compatible provider does not send stream_options by itself;
+  // Google only returns streaming usage (and therefore the context meter) when
+  // stream_options.include_usage is set.
+  if (record.stream === true) {
+    const existing = record.stream_options;
+    const options =
+      existing && typeof existing === "object" && !Array.isArray(existing)
+        ? (existing as Record<string, unknown>)
+        : undefined;
+    if (options?.include_usage !== true) {
+      record.stream_options = { ...(options ?? {}), include_usage: true };
+      changed = true;
+    }
+  }
   return changed ? JSON.stringify(record) : undefined;
 }
 

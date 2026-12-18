@@ -51,6 +51,23 @@ test("strips unsupported fields for Gemini but keeps stream_options", async () =
   });
 });
 
+test("injects include_usage for Gemini streaming requests", async () => {
+  const { bodies, fetchImpl } = recorder();
+  const wrapped = createGeminiRequestCompatFetch(fetchImpl);
+  const body = JSON.stringify({
+    model: "gemini-3.5-flash-lite",
+    stream: true,
+    messages: [{ role: "user", content: "Hallo" }],
+  });
+  await wrapped(GEMINI_URL, { method: "POST", body });
+  assert.deepEqual(JSON.parse(bodies[0]!), {
+    model: "gemini-3.5-flash-lite",
+    stream: true,
+    stream_options: { include_usage: true },
+    messages: [{ role: "user", content: "Hallo" }],
+  });
+});
+
 test("keeps fields for other providers", async () => {
   const { bodies, fetchImpl } = recorder();
   const wrapped = createGeminiRequestCompatFetch(fetchImpl);
