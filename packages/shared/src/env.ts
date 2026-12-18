@@ -108,7 +108,15 @@ export const VIBE_FIXED_PROVIDER_TEMPLATE_ID =
  * würde den fest gebundenen Anbieter entfernen. Dann bleibt die gebündelte Config
  * die Wahrheit; neue Modelle trägt der Nutzer in den Einstellungen nach.
  */
-export const VIBE_DISABLE_BUILTIN_REMOTE = ZCODE_PRODUCT_FLAVOR === "twin";
+// Upstream-CDN-Builtin-Configs überschreiben Flavor-Korrekturen (z. B. den
+// internationalen MiniMax-Endpoint). Die Vibe-Forks liefern ihre eigene
+// gebündelte Provider-Config und laden daher keine Remote-Releases.
+export const VIBE_DISABLE_BUILTIN_REMOTE =
+  ZCODE_PRODUCT_FLAVOR === "kimi" ||
+  ZCODE_PRODUCT_FLAVOR === "lama" ||
+  ZCODE_PRODUCT_FLAVOR === "klaus" ||
+  ZCODE_PRODUCT_FLAVOR === "mini" ||
+  ZCODE_PRODUCT_FLAVOR === "twin";
 
 /** DeepSeek-Filter (heute für alle Flavors, siehe Bindung oben). */
 export const IS_DEEPSEEK_STANDALONE = VIBE_FIXED_PROVIDER_TEMPLATE_ID === "deepseek";

@@ -12,7 +12,12 @@ import {
   ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV,
   type ZCodeBuiltinRefreshEvent,
 } from "@zcode/provider-node";
-import { resolveRuntimeZCodeEndpointOrigin, ZCODE_VERSION, VIBE_DATA_DIR_NAME } from "@zcode/shared";
+import {
+  resolveRuntimeZCodeEndpointOrigin,
+  VIBE_DATA_DIR_NAME,
+  VIBE_DISABLE_BUILTIN_REMOTE,
+  ZCODE_VERSION,
+} from "@zcode/shared";
 import type { CliEnv } from "./env.js";
 
 export const SEA_ZCODE_BUILTIN_PROVIDER_CONFIG_ASSET_KEY = "zcode-provider/zcode-builtin.json";
@@ -74,6 +79,13 @@ export async function prepareCliProviderRuntimeEnv(
     }));
   const personalFilePath =
     explicitPersonal ?? join(dataBaseDir, VIBE_DATA_DIR_NAME, "v2", PERSONAL_PROVIDER_CONFIG_FILE_NAME);
+  if (VIBE_DISABLE_BUILTIN_REMOTE) {
+    return {
+      [ZCODE_BUILTIN_PROVIDER_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
+      [ZCODE_BUILTIN_PROVIDER_BUNDLED_CONFIG_FILE_ENV]: zcodeBuiltinFilePath,
+      [ZCODE_PERSONAL_PROVIDER_CONFIG_FILE_ENV]: personalFilePath,
+    };
+  }
   const appVersion = options.appVersion ?? ZCODE_VERSION;
   const platform = options.platform ?? resolveZCodeBuiltinClientPlatform();
   const zcodeEndpointOrigin = resolveRuntimeZCodeEndpointOrigin(options.env);
