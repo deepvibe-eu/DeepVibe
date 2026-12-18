@@ -12,6 +12,7 @@ import {
 } from "./env.js";
 import { formatCliHelp } from "./help.js";
 import { runHooksCommand } from "./hooks-trust-command.js";
+import { runTaskCommand } from "./task-command.js";
 import { runWorkspaceCommand } from "./workspace-command.js";
 import { detectCliLocale } from "./locale.js";
 import { loadBootstrapModule } from "./bootstrap-loader.js";
@@ -313,6 +314,10 @@ export const run = async (ctx: RunContext, deps: RunDependencies = {}): Promise<
 
   if (ctx.argv[0] === "workspace") {
     return await runWorkspaceCommand(ctx);
+  }
+
+  if (ctx.argv[0] === "task") {
+    return await runTaskCommand(ctx);
   }
 
   let parsed: ReturnType<typeof parseGlobalArgs>;
