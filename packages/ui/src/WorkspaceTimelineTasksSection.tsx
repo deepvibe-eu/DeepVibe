@@ -7,6 +7,8 @@ import { ContextMenu, ContextMenuTrigger } from "@/components/ui/context-menu.js
 import { useGlobalTaskList } from "@/hooks/useGlobalTaskList.js";
 import { useLocalWorkspaceScopes } from "@/hooks/useLocalWorkspaceScopes.js";
 import { useBaseWorkspaceServices } from "@/hooks/useWorkspaceServices.js";
+import { useConfirmDialog } from "@/hooks/useConfirmDialog.js";
+import { useOptionalPlatform } from "@/hooks/usePlatform.js";
 import { useZCodeIntl } from "@/i18n/IntlProvider.js";
 import { getTaskTimelineGroupMessage, groupTaskTimelineItems } from "@/lib/taskTimelineGroups.js";
 import { buildTaskWorkspaceKey } from "@/lib/taskQueryCache.js";
@@ -22,7 +24,10 @@ import { useRemotePinnedTaskStore } from "@/store/remotePinnedTaskStore.js";
 import { useRemoteTimelineTaskStore } from "@/store/remoteTimelineTaskStore.js";
 import { useRemoteWorkspaceSessionStore } from "@/store/remoteWorkspaceSessionStore.js";
 import type { WorkspaceTabState } from "@/store/tabStore.js";
-import { applyTaskQueryCacheMutation } from "@/store/taskQueryCacheStore.js";
+import {
+  applyTaskQueryCacheMutation,
+  invalidateTaskQueryCacheByScopes,
+} from "@/store/taskQueryCacheStore.js";
 
 function buildTimelineItemKey(workspacePath: string, taskId: string, workspaceIdentity?: string) {
   return `${buildTaskWorkspaceKey(workspacePath, workspaceIdentity)}:${taskId}`;
@@ -66,6 +71,8 @@ export function WorkspaceTimelineTasksSection({
 }) {
   const { intl, locale } = useZCodeIntl();
   const baseServices = useBaseWorkspaceServices();
+  const platform = useOptionalPlatform();
+  const confirmDialog = useConfirmDialog();
   const scopedWorkspaceTabs = useLocalWorkspaceScopes({
     workspaceTabs,
   });
@@ -897,6 +904,61 @@ export function WorkspaceTimelineTasksSection({
                   });
                 });
             }}
+            onMoveTask={
+              contextMenuItem.workspaceIdentity
+                ? undefined
+                : (taskId) => {
+                    void (async () => {
+                      if (!platform) return;
+                      const target = await platform.selectDirectory();
+                      if (!target || target === contextMenuItem.workspacePath) return;
+                      const confirmed = await confirmDialog({
+                        title: intl.formatMessage({ id: "taskList.moveToWorkspaceTitle" }),
+                        description: intl.formatMessage(
+                          { id: "taskList.moveToWorkspaceDescription" },
+                          { target },
+                        ),
+                        confirmLabel: intl.formatMessage({ id: "taskList.moveToWorkspaceConfirm" }),
+                        cancelLabel: intl.formatMessage({ id: "common.cancel" }),
+                        confirmVariant: "destructive",
+                      });
+                      if (!confirmed) return;
+                      try {
+                        await contextMenuWorkspaceServices.services.zcodeTaskService.moveTask({
+                          taskId,
+                          toWorkspacePath: target,
+                        });
+                        removeTaskState(
+                          contextMenuItem.workspacePath,
+                          taskId,
+                          contextMenuItem.workspaceIdentity,
+                        );
+                        invalidateTaskQueryCacheByScopes([
+                          { workspacePath: contextMenuItem.workspacePath },
+                          { workspacePath: target },
+                        ]);
+                        toast(
+                          intl.formatMessage(
+                            { id: "taskList.moveToWorkspaceSuccess" },
+                            { target },
+                          ),
+                        );
+                      } catch (error) {
+                        logger.error("[WorkspaceTimelineTasksSection] moveTask failed", {
+                          error,
+                          taskId,
+                        });
+                        toast(
+                          intl.formatMessage(
+                            { id: "taskList.moveToWorkspaceError" },
+                            { error: error instanceof Error ? error.message : String(error) },
+                          ),
+                          { durationMs: 8000, variant: "warning" },
+                        );
+                      }
+                    })();
+                  }
+            }
           />
         ) : null}
       </ContextMenu>
