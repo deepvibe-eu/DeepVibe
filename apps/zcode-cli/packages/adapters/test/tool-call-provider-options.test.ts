@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { providerOptionsFromProviderMetadata } from "../src/model/tool-call-provider-options.js";
+import { toModelStreamEvent } from "../src/model/runner-normalization.js";
 import { StreamingToolCallAssembler } from "../src/model/streaming-tool-call-assembler.js";
 
 test("extracts a Google thought signature from provider metadata", () => {
@@ -16,6 +17,20 @@ test("extracts a Google thought signature from provider metadata", () => {
   );
   assert.equal(providerOptionsFromProviderMetadata({ openaiCompatible: {} }), undefined);
   assert.equal(providerOptionsFromProviderMetadata(undefined), undefined);
+});
+
+test("stream normalization keeps provider metadata on tool-call chunks", () => {
+  const event = toModelStreamEvent({
+    type: "tool-call",
+    toolCallId: "call_stream",
+    toolName: "Bash",
+    input: { command: "true" },
+    providerMetadata: { gemini: { thoughtSignature: "sig-chunk" } },
+  } as unknown as Parameters<typeof toModelStreamEvent>[0]);
+  assert.ok(event && event.type === "tool_call");
+  assert.deepEqual(event.toolCall.providerOptions, {
+    google: { thoughtSignature: "sig-chunk" },
+  });
 });
 
 test("stream assembler keeps provider options on the tool call", () => {
