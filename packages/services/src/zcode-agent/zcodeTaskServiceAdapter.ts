@@ -5,6 +5,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { getZCodeDataRootDir } from "../paths.js";
 import { relinkLocalWorkspace } from "../session/workspaceRelink/workspace-relink.js";
+import { moveLocalTask } from "../session/moveTask.js";
 import {
   Emitter,
   Event,
@@ -3041,6 +3042,15 @@ export function createZCodeTaskServiceAdapter(
       const meta = await updateIndexedTaskState(params, { archived: false });
       emitWorkspaceTaskListChanged(params, meta, "task_unarchived");
       return meta;
+    },
+
+    async moveTask(params) {
+      const result = moveLocalTask({
+        taskId: params.taskId,
+        toWorkspacePath: params.toWorkspacePath,
+      });
+      await options.zcodeAgentService.disposeWorkspace({ workspacePath: result.oldPath });
+      return result;
     },
 
     async relinkWorkspace(params) {

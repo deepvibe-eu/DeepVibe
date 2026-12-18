@@ -1,3 +1,4 @@
+import type { ZCodeTaskMoveResult } from "./moveTask.js";
 /* eslint-disable max-lines -- ZCode task wrapper service 接口集中承载 app/runtime API，拆散会让替换阶段更难追踪。 */
 import type { Event } from "@zcode/rpc";
 import { ServiceChannels } from "@zcode/shared";
@@ -717,6 +718,9 @@ export interface IZCodeTaskService {
     workspacePath: string;
     newWorkspacePath: string;
   }): Promise<ZCodeWorkspaceRelinkResult>;
+
+  /** Moves a single local task/session to another workspace directory. */
+  moveTask(params: { taskId: string; toWorkspacePath: string }): Promise<ZCodeTaskMoveResult>;
 
   /** 基于 source task 的会话配置新建一个空白分支，用于重新编辑某条用户输入。 */
   branchTaskFromPrompt(params: {

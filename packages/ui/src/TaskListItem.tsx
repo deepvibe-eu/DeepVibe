@@ -793,6 +793,7 @@ export function TaskListItemContextMenuContent({
   onStartRenameTask,
   onArchiveTask,
   onMarkTaskAsUnread,
+  onMoveTask,
   disableTaskActions = false,
   disabledReason,
 }: {
@@ -805,6 +806,7 @@ export function TaskListItemContextMenuContent({
   onStartRenameTask: (taskId: string, currentTitle: string) => void;
   onArchiveTask: (taskId: string) => void;
   onMarkTaskAsUnread: (taskId: string) => void;
+  onMoveTask?: (taskId: string) => void;
   disableTaskActions?: boolean;
   disabledReason?: string;
 }) {
@@ -912,6 +914,7 @@ export function TaskListItemContextMenuContent({
       onMarkTaskAsUnread={() => {
         onMarkTaskAsUnread(task.taskId);
       }}
+      onMoveTask={onMoveTask ? () => onMoveTask(task.taskId) : undefined}
       onOpenInSplitPane={
         splitPaneEntryEnabled
           ? () => {

@@ -742,6 +742,55 @@ export const WorkspaceSidebarItem = memo(function WorkspaceSidebarItem({
     ],
   );
 
+  const handleMoveTask = useCallback(
+    async (taskId: string) => {
+      if (!platform) return;
+      try {
+        const target = await platform.selectDirectory();
+        if (!target || target === tab.workspacePath) return;
+        const confirmed = await confirmDialog({
+          title: intl.formatMessage({ id: "taskList.moveToWorkspaceTitle" }),
+          description: intl.formatMessage(
+            { id: "taskList.moveToWorkspaceDescription" },
+            { target },
+          ),
+          confirmLabel: intl.formatMessage({ id: "taskList.moveToWorkspaceConfirm" }),
+          cancelLabel: intl.formatMessage({ id: "common.cancel" }),
+          confirmVariant: "destructive",
+        });
+        if (!confirmed) return;
+        await zcodeTaskService.moveTask({ taskId, toWorkspacePath: target });
+        removeOptimisticTaskListItem(tab.workspacePath, taskId, tab.workspaceIdentity);
+        invalidateTaskQueryCacheByScopes([
+          { workspacePath: tab.workspacePath },
+          { workspacePath: target },
+        ]);
+        toast(intl.formatMessage({ id: "taskList.moveToWorkspaceSuccess" }, { target }));
+      } catch (error) {
+        logger.error("[WorkspaceSidebarItem] moveTask failed", { error, taskId });
+        toast(
+          intl.formatMessage(
+            { id: "taskList.moveToWorkspaceError" },
+            { error: error instanceof Error ? error.message : String(error) },
+          ),
+          { durationMs: 8000, variant: "warning" },
+        );
+      }
+    },
+    [
+      confirmDialog,
+      intl,
+      invalidateTaskQueryCacheByScopes,
+      logger,
+      platform,
+      removeOptimisticTaskListItem,
+      tab.workspaceIdentity,
+      tab.workspacePath,
+      toast,
+      zcodeTaskService,
+    ],
+  );
+
   const handleSetTaskUnread = useCallback(
     async (taskId: string, unread: boolean) => {
       if (readOnlyReason) {
@@ -1226,6 +1275,7 @@ export const WorkspaceSidebarItem = memo(function WorkspaceSidebarItem({
             onRenameTask={handleRenameTask}
             onSetTaskPinned={handleSetTaskPinned}
             onArchiveTask={handleArchiveTask}
+            onMoveTask={handleMoveTask}
             onSetTaskUnread={handleSetTaskUnread}
             readOnlyReason={readOnlyReason}
           />
