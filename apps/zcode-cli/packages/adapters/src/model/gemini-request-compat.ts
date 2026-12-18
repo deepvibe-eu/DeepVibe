@@ -9,7 +9,6 @@ const GEMINI_HOST = "generativelanguage.googleapis.com";
  */
 const UNSUPPORTED_FIELDS = [
   "store",
-  "stream_options",
   "thinking",
   "enable_thinking",
   "reasoning",
