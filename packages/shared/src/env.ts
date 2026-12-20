@@ -135,9 +135,9 @@ export interface VibePersona {
  * Neue Flavors (kimi/lama/mavis/…) ergänzen hier ihren Eintrag.
  */
 const VIBE_PERSONA_BY_FLAVOR: Record<ZCodeProductFlavor, VibePersona> = {
-  production: { name: "Seeky", productName: "DeepVibe", providerLabel: "DeepSeek" },
-  preview: { name: "Seeky", productName: "DeepVibe", providerLabel: "DeepSeek" },
-  deepseek: { name: "Seeky", productName: "DeepVibe", providerLabel: "DeepSeek" },
+  production: { name: "Ziggy", productName: "DeepVibe", providerLabel: "DeepSeek" },
+  preview: { name: "Ziggy", productName: "DeepVibe", providerLabel: "DeepSeek" },
+  deepseek: { name: "Ziggy", productName: "DeepVibe", providerLabel: "DeepSeek" },
   kimi: { name: "Kimi", productName: "KimiVibe", providerLabel: "Kimi" },
   lama: { name: "Lama", productName: "LamaVibe", providerLabel: "Ollama" },
   klaus: { name: "Klaus", productName: "KlausVibe", providerLabel: "Claude" },

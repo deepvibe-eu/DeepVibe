@@ -32,7 +32,7 @@ export function buildHarnessBlock(): string {
 
 /**
  * Fëa-Persona kommt aus der Flavor-Bindung (`VIBE_PERSONA` in @zcode/shared):
- * DeepVibe → Seeky; später MavisVibe → Mavis, KimiVibe → Kimi, LamaVibe → Lama.
+ * DeepVibe → Ziggy; KimiVibe → Kimi, LamaVibe → Lama, KlausVibe → Klaus, MiniVibe → Mini, TwinVibe → Twin.
  */
 function buildIdentityPrompt(outputStyle?: OutputStylePromptConfig): string {
   const persona = VIBE_PERSONA;

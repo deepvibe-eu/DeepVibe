@@ -885,6 +885,9 @@ async function dispatchCronRun(request: CronRunDispatchRequest): Promise<{
   const trigger = request.runId.includes(":manual:") ? "manual" : "schedule";
   const scheduledAt = parseCronRunScheduledAt(request.runId, request.automationId);
   try {
+    const automationRecord = await cronAutomationRepo
+      .get(request.automationId, workspaceKey)
+      .catch(() => null);
     const task = request.targetTaskId
       ? { taskId: request.targetTaskId }
       : await zcodeTaskService.createTask({
@@ -895,6 +898,18 @@ async function dispatchCronRun(request: CronRunDispatchRequest): Promise<{
           thoughtLevel: submissionModelSelection.options?.reasoningLevel,
           automationId: request.automationId,
         });
+    if (!request.targetTaskId) {
+      // Ungebundene Automationsläufe nicht in einen Rattenschwanz neuer Tasks laufen
+      // lassen: der erste Lauf bindet sich an seinen Thread, Folgeläufe nutzen ihn weiter.
+      await cronAutomationRepo
+        .bindTargetTask(request.automationId, task.taskId, workspaceKey)
+        .catch((error) => {
+          logger.warn(
+            `automation target binding failed automation=${request.automationId} task=${task.taskId}`,
+            error,
+          );
+        });
+    }
     // 未绑定会话时不能沿用 createTask 的 session trace 作为首条 prompt trace：
     // CLI 无法从 inputId 还原 manual/schedule admission。
     // 建会话 trace 与执行 runId 是两种身份；两条派发路径的 prompt 都必须统一使用 runId。
@@ -960,6 +975,22 @@ async function dispatchCronRun(request: CronRunDispatchRequest): Promise<{
     });
     // prompt 创建的定时任务带 targetTaskId，追加原会话不能计成 session_create。
     if (!request.targetTaskId) {
+      const automationTitle = automationRecord?.title?.trim();
+      if (automationTitle) {
+        await zcodeTaskService
+          .renameTask({
+            taskId: task.taskId,
+            workspacePath: request.workspacePath,
+            workspaceIdentity: request.workspaceIdentity,
+            title: automationTitle,
+          })
+          .catch((error) => {
+            logger.warn(
+              `automation task title rename failed automation=${request.automationId} task=${task.taskId}`,
+              error,
+            );
+          });
+      }
       reportHostSessionCreate(parentPort, {
         sessionId: task.taskId,
         messageId: promptTraceId,

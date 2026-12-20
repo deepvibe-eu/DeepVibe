@@ -546,6 +546,29 @@ export class AutomationRepo {
     return rowToAutomation(next);
   }
 
+  /** Binds an unbound automation to the task created by its first run. */
+  async bindTargetTask(
+    automationId: string,
+    targetTaskId: string,
+    workspaceKey?: string,
+  ): Promise<void> {
+    await this.ensureReady();
+    this.getDatabase()
+      .prepare(
+        `UPDATE automations
+         SET target_task_id = @target_task_id, updated_at = @updated_at
+         WHERE automation_id = @automation_id
+           AND (@workspace_key IS NULL OR workspace_key = @workspace_key)
+           AND target_task_id IS NULL`,
+      )
+      .run({
+        automation_id: automationId,
+        target_task_id: targetTaskId,
+        updated_at: Date.now(),
+        workspace_key: workspaceKey ?? null,
+      });
+  }
+
   async delete(automationId: string, workspaceKey?: string): Promise<boolean> {
     await this.ensureReady();
     const result = this.getDatabase()
