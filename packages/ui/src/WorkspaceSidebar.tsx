@@ -883,6 +883,9 @@ export const WorkspaceSidebar = memo(function WorkspaceSidebarComponent({
         groupedCount: groupedTaskGroupIds.length,
         lastGroupedCount: lastNonEmptyGroupedTaskGroupIds.length,
       });
+      // Klick auf einen Ansichts-Tab verlässt das Archiv direkt; vorher blieb
+      // showArchivedTasks aktiv und die Tabs wirkten wie ein Toggle ohne Wirkung.
+      setShowArchivedTasks(false);
       if (value === "grouped") {
         setGroupedTaskGroupIdsHydrated(false);
         setTaskOrganizeBy("grouped");
