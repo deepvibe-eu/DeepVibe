@@ -8,9 +8,17 @@
   <a href="https://deepvibe.eu/klausvibe">klausvibe.eu</a>
 </p>
 
-KlausVibe is the **Claude build** of the _Vibe_ family — a fork of ZCode focused on a single provider: **Claude** (Anthropic). One model, one workspace, a partner — not an agent.
+KlausVibe is the **Claude build** of the *Vibe* family — an independent, local-first app built on the open-source ZCode engine (Apache-2.0), focused on a single provider: **Claude (Anthropic)**. It began as a fork of ZCode and has since grown into its own focused workspace: one model, one workspace, a partner — not an agent.
 
-The _Vibe_ family ships one focused app per provider (DeepVibe for DeepSeek, KimiVibe for Kimi, LamaVibe for Ollama, KlausVibe for Claude, …), each with its own character. It exists **alongside** ZCode, not instead of it: ZCode for the multi-provider workflow, the Vibe apps for people who want one model, one workspace, one partner. See the main source repository for the full codebase.
+The *Vibe* family ships one focused app per provider — DeepVibe (DeepSeek), KimiVibe (Kimi), LamaVibe (Ollama), KlausVibe (Claude), MiniVibe (MiniMax) and TwinVibe (Gemini) — each with its own persona, data directory, session database and workflow. The apps live **alongside** ZCode: ZCode for the multi-provider workflow, the Vibe apps for one model, one workspace, one partner.
+
+## Highlights
+
+- **Own identity and data:** separate persona, data directory and session database per Vibe app — no shared chats, tasks or credentials with sibling apps.
+- **Move without losing history:** relink a workspace folder or move a single task between projects; sessions, tasks, groups, automations, archive state and project memory stay intact.
+- **Archive view:** archive tasks and restore them from the Archive view.
+- **Automation-friendly:** scheduled tasks created without a target thread bind to their first thread and reuse it.
+- **Polished UI:** bundled Ubuntu, JetBrains Mono, Noto CJK and Noto Color Emoji fonts; composer emoji picker (`Shift+Alt+E`); six UI languages.
 
 ## Downloads
 

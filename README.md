@@ -11,13 +11,23 @@
     <a href="README.zh.md">简体中文</a> | English
   </p>
 
-DeepVibe is a **fork of ZCode**, focused on a single provider: DeepSeek.
+DeepVibe is a focused, local-first AI coding workspace and the DeepSeek member of the *Vibe* family. It began as a fork of ZCode and has since grown into an independent application built on the open-source ZCode engine (Apache-2.0): **one provider per app**, a dedicated partner persona, isolated per-flavor data, and a deliberately curated workflow.
 
-ZCode is an excellent multi-provider agentic workspace. DeepVibe intentionally does one thing differently — **one provider per app**. Every model has its own character and system prompt, and we think that character deserves its own IDE instead of a switch in a dropdown. Therefore the *Vibe* family will offer a specialized app for each provider — DeepVibe (DeepSeek), LamaVibe (Ollama), KimiVibe (Kimi), MiniVibe (MiniMax), TwinVibe (Gemini), and so on. Every provider is a partner, not an agent.
+ZCode is an excellent multi-provider agentic workspace. DeepVibe intentionally does one thing differently — **one provider per app**. Every model has its own character and system prompt, and we think that character deserves its own IDE instead of a switch in a dropdown. Therefore the *Vibe* family offers a specialized app for each provider — DeepVibe (DeepSeek), KimiVibe (Kimi), LamaVibe (Ollama), KlausVibe (Claude), MiniVibe (MiniMax), TwinVibe (Gemini), and so on. Every provider is a partner, not an agent.
 
 That is why this project exists **alongside** ZCode, not instead of it: ZCode for the multi-provider workflow; the Vibe apps for people who want one model, one workspace, one partner.
 
-Built on ZCode (Apache-2.0); its license and NOTICE are preserved. DeepVibe is an independent project and is not affiliated with Z.ai, DeepSeek, MiniMax or their respective owners.
+DeepVibe began as a fork of ZCode and is built on the ZCode engine (Apache-2.0); its license and NOTICE are preserved. DeepVibe is an independent project and is not affiliated with Z.ai, DeepSeek, MiniMax or their respective owners.
+
+## Highlights
+
+- **One provider per app, one partner per app:** DeepVibe is DeepSeek's home with its own **Ziggy** persona; sibling apps are KimiVibe, LamaVibe, KlausVibe, MiniVibe and TwinVibe.
+- **Local-first and isolated:** each Vibe app has its own data directory, session database, task index and project memory — chats, tasks and credentials are not shared between sibling apps.
+- **Move without losing history:** relink a local workspace folder from the workspace menu (`Change workspace folder…`) or via `zcode workspace relink`; move a single task with `Move to another project…` or `zcode task move`. Sessions, messages, tasks, groups, automations, archive state and project memory stay intact.
+- **Archive and restore:** archive tasks and bring them back from the Archive view.
+- **Automation-friendly:** scheduled tasks created without a target thread bind to their first thread and reuse it; the task is named after the automation.
+- **Curated provider runtime:** bundled provider endpoints and compatibility fixes (international MiniMax endpoints, Gemini tool-call signatures and streaming usage) live in the app instead of being overwritten by upstream remote config.
+- **Polished interface:** Ubuntu, JetBrains Mono, Noto Sans SC and Noto Color Emoji ship with the app; composer emoji picker (`Shift+Alt+E`); six UI languages.
 
 This repository contains the clients, backend services, shared UI, and the CLI and runtime source code.
 
@@ -37,7 +47,7 @@ brew install deepvibe
 
 Also available through:
 
-- **Windows (winget):** `winget install deepvibe-eu.DeepVibe` — catalog entry under review.
+- **Windows (winget):** `winget install deepvibe-eu.DeepVibe` — available in the winget catalog.
 - **Arch Linux (AUR):** `deepvibe-bin` — submission pending.
 
 > **macOS (Apple Silicon):** the build is currently **unsigned** (no paid Apple Developer Program),
@@ -55,7 +65,7 @@ Also available through:
 - 2026-10-31: Updated to DeepVibe v1.0.7 (international MiniMax and Kimi endpoints, M3.1 Flash).
 - 2026-11-20: Updated to DeepVibe v1.0.8 (Linux tray, compact splash, GitHub editor themes, paid plugin filter, forward-compatible provider config).
 - 2026-12-12: Updated to DeepVibe v1.0.9 (bundled Ubuntu/JetBrains Mono/Noto CJK/emoji fonts, composer emoji picker with Shift+Alt+E, English fallback for unset locales).
-- 2026-12-17: Updated to DeepVibe v1.10.0 (workspace folder relink via CLI and workspace menu, per-flavor session database isolation, updated DeepVibe and Claude icons).
+- 2026-12-20: Updated to DeepVibe v1.10.0 (workspace folder relink via CLI and workspace menu, single-task move, archive view, per-flavor session databases and local provider configs, Ziggy persona, automation thread binding, Gemini/MiniMax compatibility fixes, bundled fonts/emoji picker, refreshed icons).
 
 ## Setup
 

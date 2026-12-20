@@ -12,7 +12,7 @@
 
 
 
-DeepVibe 是 **ZCode 的一个分支（Fork）**，专注于单一模型供应商：DeepSeek。
+DeepVibe 是一个专注本地优先的 AI 编程工作区，也是 Vibe 家族的 DeepSeek 成员。它最初从 ZCode 分支而来，如今已发展为基于开源 ZCode 引擎（Apache-2.0）的独立应用：**每个应用只绑定一个供应商**、专属伙伴人格、按 Flavor 隔离的数据与经过筛选的工作流。
 
 ZCode 是一个出色的多供应商 Agentic 工作台。DeepVibe 有意做出了一个不同的选择——**每个应用只绑定一个供应商**。每个模型都有自己的性格与系统提示词，我们认为这种性格值得拥有专属的集成开发环境 (IDE)，而不是下拉框里的一个切换项。因此 *Vibe* 家族**将**为每个供应商提供专属的应用——DeepVibe（DeepSeek）、LamaVibe（Ollama）、KimiVibe（Kimi）、MavisVibe（MiniMax）等等。每个供应商都是伙伴，而非代理。
 
@@ -27,6 +27,7 @@ ZCode 是一个出色的多供应商 Agentic 工作台。DeepVibe 有意做出�
 ## 更新
 
 - 2026-9-23：更新至 DeepVibe v1.0.1 版本。
+- 2026-12-20：更新至 DeepVibe v1.10.0（工作区目录迁移、单任务移动、归档视图、按 Flavor 隔离的会话数据库与本地 Provider 配置、Ziggy 人格、自动化线程绑定、Gemini/MiniMax 兼容修复、内置字体与 Emoji 选择器、图标更新）。
 
 ## 初始化
 
