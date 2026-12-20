@@ -14,15 +14,51 @@
 
 DeepVibe 是一个专注本地优先的 AI 编程工作区，也是 Vibe 家族的 DeepSeek 成员。它最初从 ZCode 分支而来，如今已发展为基于开源 ZCode 引擎（Apache-2.0）的独立应用：**每个应用只绑定一个供应商**、专属伙伴人格、按 Flavor 隔离的数据与经过筛选的工作流。
 
-ZCode 是一个出色的多供应商 Agentic 工作台。DeepVibe 有意做出了一个不同的选择——**每个应用只绑定一个供应商**。每个模型都有自己的性格与系统提示词，我们认为这种性格值得拥有专属的集成开发环境 (IDE)，而不是下拉框里的一个切换项。因此 *Vibe* 家族**将**为每个供应商提供专属的应用——DeepVibe（DeepSeek）、LamaVibe（Ollama）、KimiVibe（Kimi）、MavisVibe（MiniMax）等等。每个供应商都是伙伴，而非代理。
+ZCode 是一个出色的多供应商 Agentic 工作台。DeepVibe 有意做出了一个不同的选择——**每个应用只绑定一个供应商**。每个模型都有自己的性格与系统提示词，我们认为这种性格值得拥有专属的集成开发环境 (IDE)，而不是下拉框里的一个切换项。因此 *Vibe* 家族为每个供应商提供专属的应用——DeepVibe（DeepSeek）、KimiVibe（Kimi）、LamaVibe（Ollama）、KlausVibe（Claude）、MiniVibe（MiniMax）、TwinVibe（Gemini）等等。每个供应商都是伙伴，而非代理。
 
 这正是本项目**与 ZCode 并存**、而非取而代之的原因：ZCode 面向多供应商工作流；Vibe 系列面向只想要一个模型、一个工作空间、一个伙伴的用户。
 
 本项目基于 ZCode（Apache-2.0）构建，保留其 LICENSE 与 NOTICE。DeepVibe 是独立项目，与 Z.ai、DeepSeek、MiniMax 及其各自所有者无隶属关系。
 
+## 亮点
+
+- **每个应用只绑定一个供应商，也只有一个伙伴：** DeepVibe 是 DeepSeek 的家，拥有自己的 **Ziggy** 人格；兄弟应用包括 KimiVibe、LamaVibe、KlausVibe、MiniVibe 和 TwinVibe。
+- **本地优先且相互隔离：** 每个 Vibe 应用都有自己的数据目录、会话数据库、任务索引和项目记忆——聊天、任务与凭据不会在兄弟应用之间共享。
+- **迁移不丢历史：** 可在工作区菜单中重新关联本地工作区文件夹（`Change workspace folder…`），或使用 `zcode workspace relink`；可在任务菜单中将单个任务移动到另一个项目（`Move to another project…`），或使用 `zcode task move`。会话、消息、任务、分组、自动化、归档状态和项目记忆都会保留。
+- **归档与恢复：** 可以归档任务，并在归档视图中恢复。
+- **对自动化友好：** 未绑定目标线程的定时任务会在首次运行时绑定到自己创建的第一个线程并继续复用它；任务以自动化名称命名。
+- **精选的 Provider 运行时：** 内置的供应商端点和兼容性修复（国际版 MiniMax 端点、Gemini 工具调用签名与流式 usage）保存在应用内，不会被上游远程配置覆盖。
+- **精致的界面：** 随应用提供 Ubuntu、JetBrains Mono、Noto Sans SC 和 Noto Color Emoji 字体；输入框 Emoji 选择器（`Shift+Alt+E`）；六种界面语言。
+
+
 本仓库包含客户端、后端服务、共享 UI，以及 CLI 与运行时源码。
 
 应用界面提供 **English、简体中文、Deutsch、Español、Français 与 Русский** 六种语言。
+
+
+## 安装
+
+预构建安装包位于 [Releases](https://github.com/deepvibe-eu/DeepVibe/releases)：macOS `.dmg`/`.zip`（Apple Silicon）、Windows `.exe`，以及 Linux `.AppImage`/`.deb`/`.rpm`/`.pkg.tar.zst`/`.tar.gz`。
+
+macOS 和 Linux 上也可以通过 Homebrew 安装：
+
+```sh
+brew tap deepvibe-eu/tap
+brew trust --formula deepvibe-eu/tap/deepvibe
+brew install deepvibe
+```
+
+其他渠道：
+
+- **Windows（winget）：** `winget install deepvibe-eu.DeepVibe` — 已在 winget 目录中提供。
+- **Arch Linux（AUR）：** `deepvibe-bin` — 提交待处理。
+
+> **macOS（Apple Silicon）：** 当前构建**未签名**（没有付费的 Apple Developer Program），
+> 因此 Gatekeeper 会在首次启动时警告。应用本身已做 ad-hoc 签名，可以正常启动——首次请通过
+> **右键 → 打开**，或清除隔离标记：
+> ```sh
+> xattr -dr com.apple.quarantine /Applications/DeepVibe.app
+> ```
 
 ## 更新
 
