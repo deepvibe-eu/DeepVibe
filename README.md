@@ -1,5 +1,9 @@
 # DeepVibe
 
+<div align="right">
+  <img src="packages/ui/src/assets/brand/deepvibe-logo.png" alt="DeepVibe" width="48" height="48" />
+</div>
+
 <div align="center">
   <img src="packages/desktop/build/README-images/DeepVibe_de.png" alt="DeepVibe screenshot" width="auto" />
 </div>
