@@ -66,6 +66,15 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
         run: pnpm bundle:desktop -- --os ${{ matrix.target }} --arch ${{ matrix.arch }}
 
+      - name: Upload MSIX for Microsoft Store
+        if: matrix.target == 'win'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeepVibe-MSIX
+          path: packages/desktop/dist/*.msix
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Publish release assets
         uses: softprops/action-gh-release@v2
         with:

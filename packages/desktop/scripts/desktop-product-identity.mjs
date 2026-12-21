@@ -49,6 +49,16 @@ export const ZCODE_MINI_IDENTITY_ENV = "ZCODE_MINI_IDENTITY";
  */
 export const ZCODE_TWIN_IDENTITY_ENV = "ZCODE_TWIN_IDENTITY";
 
+const DEEPVIBE_MSIX_IDENTITY = Object.freeze({
+  identityName: "modestcoders.DeepVibe",
+  publisher: "CN=6A9BA594-8B5B-442C-ABA7-601ADAD02051",
+  publisherDisplayName: "modestcoders",
+  displayName: "DeepVibe",
+  applicationId: "DeepVibe",
+  packageFamilyName: "modestcoders.DeepVibe_r4jb1zer6cfx8",
+  storeId: "9P499GLC0H79",
+});
+
 const PRODUCTION_IDENTITY = Object.freeze({
   flavor: "production",
   appId: "eu.deepvibe.ide",
@@ -56,6 +66,7 @@ const PRODUCTION_IDENTITY = Object.freeze({
   linuxExecutableName: "deepvibe",
   linuxPackageName: "deepvibe",
   cuaHelperInstallVariant: null,
+  msixIdentity: DEEPVIBE_MSIX_IDENTITY,
 });
 
 const PREVIEW_IDENTITY = Object.freeze({

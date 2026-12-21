@@ -1463,11 +1463,12 @@ export async function acknowledgePostUpdateReleaseNotes(
 export async function initAutoUpdater(options: InitAutoUpdaterOptions = {}): Promise<void> {
   if (options.enabled === false) {
     autoUpdaterDisabledForProductFlavor = true;
+    setAutoUpdaterMenuState({ kind: "idle", enabled: false });
     if (autoUpdatePollTimer) {
       clearInterval(autoUpdatePollTimer);
       autoUpdatePollTimer = null;
     }
-    logger.info("[auto-update] disabled for this desktop product flavor");
+    logger.info("[auto-update] disabled for this desktop product flavor or distribution channel");
     return;
   }
   autoUpdaterDisabledForProductFlavor = false;

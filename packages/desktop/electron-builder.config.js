@@ -356,6 +356,18 @@ function buildDesktopArtifactName(platformName, extension = "${ext}") {
   return `\${productName}-\${version}-${platformName}-\${arch}${desktopArtifactEnvSuffix}.${extension}`;
 }
 
+const windowsStoreAppxOptions = desktopProductIdentity.msixIdentity
+  ? {
+      identityName: desktopProductIdentity.msixIdentity.identityName,
+      publisher: desktopProductIdentity.msixIdentity.publisher,
+      publisherDisplayName: desktopProductIdentity.msixIdentity.publisherDisplayName,
+      displayName: desktopProductIdentity.msixIdentity.displayName,
+      applicationId: desktopProductIdentity.msixIdentity.applicationId,
+      capabilities: ["runFullTrust"],
+      artifactName: buildDesktopArtifactName("win", "msix"),
+    }
+  : null;
+
 function runAsarCommand(args) {
   runCommand(process.execPath, [asarCliPath, ...args], {
     cwd: import.meta.dirname,
@@ -837,7 +849,7 @@ export default {
     ],
   },
   win: {
-    target: ["nsis"],
+    target: windowsStoreAppxOptions ? ["nsis", "appx"] : ["nsis"],
     icon: flavorIcons.win,
     artifactName: buildDesktopArtifactName("win"),
   },
@@ -904,6 +916,7 @@ export default {
       { x: 410, y: 220, type: "link", path: "/Applications" },
     ],
   },
+  ...(windowsStoreAppxOptions ? { appx: windowsStoreAppxOptions } : {}),
   nsis: {
     oneClick: false,
     // 每用户安装会因权限不足写不进（至少一个）图标和脚本，导致安装中断
