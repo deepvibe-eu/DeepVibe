@@ -364,6 +364,8 @@ const windowsStoreAppxOptions = desktopProductIdentity.msixIdentity
       displayName: desktopProductIdentity.msixIdentity.displayName,
       applicationId: desktopProductIdentity.msixIdentity.applicationId,
       capabilities: ["runFullTrust"],
+      minVersion: "10.0.17763.0",
+      maxVersionTested: "10.0.26100.0",
       artifactName: buildDesktopArtifactName("win", "msix"),
     }
   : null;
