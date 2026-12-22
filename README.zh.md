@@ -68,7 +68,7 @@ brew install deepvibe
 ## 更新
 
 - 2026-9-23：更新至 DeepVibe v1.0.1 版本。
-- 2026-12-20：更新至 DeepVibe v1.10.0（工作区目录迁移、单任务移动、归档视图、按 Flavor 隔离的会话数据库与本地 Provider 配置、Ziggy 人格、自动化线程绑定、Gemini/MiniMax 兼容修复、内置字体与 Emoji 选择器、图标更新）。
+- 2026-12-20：更新至 DeepVibe v1.1.0（工作区目录迁移、单任务移动、归档视图、按 Flavor 隔离的会话数据库与本地 Provider 配置、Ziggy 人格、自动化线程绑定、Gemini/MiniMax 兼容修复、内置字体与 Emoji 选择器、图标更新）。
 
 ## 初始化
 

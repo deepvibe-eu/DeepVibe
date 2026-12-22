@@ -6,7 +6,7 @@
 - `node scripts/check-workspace-freshness.mjs`
 - Version setzen:
   - `package.json` → `version`
-  - `flavors/versions.json` → jeweilige Flavor-Version (TwinVibe läuft inzwischen in der 1.10-Linie mit)
+  - `flavors/versions.json` → jeweilige Flavor-Version (TwinVibe läuft inzwischen in der 1.1-Linie mit)
   - `README.md` → Changelog-Eintrag
   - Bei DeepVibe zusätzlich Winget-Manifeste (`packaging/winget/`): Version, `ReleaseDate`,
     Installer-URL und SHA256 erst **nach** dem Release; Schema aktuell `1.28.0`.
@@ -70,15 +70,15 @@ Immer aus `ZCode/`:
 
 ```bash
 # DeepVibe
-ZCODE_ENV=production ZCODE_APP_VERSION=1.10.0 \
+ZCODE_ENV=production ZCODE_APP_VERSION=1.1.0 \
   pnpm bundle:desktop -- --os linux --arch x64
 
 # Flavors
-ZCODE_ENV=production ZCODE_APP_VERSION=1.10.0 ZCODE_KIMI_IDENTITY=1  pnpm bundle:desktop -- --os linux --arch x64
-ZCODE_ENV=production ZCODE_APP_VERSION=1.10.0 ZCODE_LAMA_IDENTITY=1  pnpm bundle:desktop -- --os linux --arch x64
-ZCODE_ENV=production ZCODE_APP_VERSION=1.10.0 ZCODE_KLAUS_IDENTITY=1 pnpm bundle:desktop -- --os linux --arch x64
-ZCODE_ENV=production ZCODE_APP_VERSION=1.10.0 ZCODE_MINI_IDENTITY=1  pnpm bundle:desktop -- --os linux --arch x64
-ZCODE_ENV=production ZCODE_APP_VERSION=1.10.0 ZCODE_TWIN_IDENTITY=1  pnpm bundle:desktop -- --os linux --arch x64
+ZCODE_ENV=production ZCODE_APP_VERSION=1.1.0 ZCODE_KIMI_IDENTITY=1  pnpm bundle:desktop -- --os linux --arch x64
+ZCODE_ENV=production ZCODE_APP_VERSION=1.1.0 ZCODE_LAMA_IDENTITY=1  pnpm bundle:desktop -- --os linux --arch x64
+ZCODE_ENV=production ZCODE_APP_VERSION=1.1.0 ZCODE_KLAUS_IDENTITY=1 pnpm bundle:desktop -- --os linux --arch x64
+ZCODE_ENV=production ZCODE_APP_VERSION=1.1.0 ZCODE_MINI_IDENTITY=1  pnpm bundle:desktop -- --os linux --arch x64
+ZCODE_ENV=production ZCODE_APP_VERSION=1.1.0 ZCODE_TWIN_IDENTITY=1  pnpm bundle:desktop -- --os linux --arch x64
 ```
 
 Ausgabe in `packages/desktop/dist/` (AppImage, `.deb`, `.rpm`, `.pkg.tar.zst`).
